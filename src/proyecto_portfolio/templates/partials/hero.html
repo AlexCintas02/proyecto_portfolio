@@ -1,0 +1,27 @@
+<section id="inicio" class="section hero" data-animate>
+  <div class="container hero-inner">
+    <p class="badge">{{ profile.availability }}</p>
+    <h1 class="hero-title">{{ profile.name }}</h1>
+    <p class="hero-headline">{{ profile.headline }}</p>
+    <p class="hero-subheadline">{{ profile.subheadline }}</p>
+    <p class="hero-meta">{{ profile.location }}</p>
+
+    <div class="hero-actions">
+      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+      {% if profile.cv_url %}
+      <a href="{{ profile.cv_url }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        Descargar CV
+      </a>
+      {% endif %}
+      <a
+        href="{{ profile.socials.github }}"
+        class="btn btn-secondary"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+      </a>
+      <a href="#contacto" class="btn btn-ghost">Contacto</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section id="stack" class="section" data-animate>
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Stack técnico</h2>
+      <p class="section-subtitle">
+        Tecnologías y herramientas con las que desarrollo proyectos habitualmente.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      {% for group in skills %}
+      <div class="card skill-card">
+        <h3 class="card-title">{{ group.name }}</h3>
+        <ul class="tag-list">
+          {% for item in group.items %}
+          <li class="tag">{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

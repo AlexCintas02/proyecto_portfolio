@@ -1,0 +1,71 @@
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="{{ home_prefix }}#inicio" class="brand">{{ profile.name }}</a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Abrir menú de navegación"
+    >
+      Menú
+    </button>
+
+    <nav id="primary-nav" class="primary-nav" aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li>
+          <a
+            href="{{ home_prefix }}#inicio"
+            class="nav-link{% if active_section == 'inicio' %} is-active{% endif %}"
+            data-section="inicio"
+            {% if active_section == 'inicio' %}aria-current="page"{% endif %}
+          >Inicio</a>
+        </li>
+        <li>
+          <a
+            href="{{ home_prefix }}#proyectos"
+            class="nav-link{% if active_section == 'proyectos' %} is-active{% endif %}"
+            data-section="proyectos"
+            {% if active_section == 'proyectos' %}aria-current="page"{% endif %}
+          >Proyectos</a>
+        </li>
+        <li>
+          <a
+            href="{{ home_prefix }}#stack"
+            class="nav-link{% if active_section == 'stack' %} is-active{% endif %}"
+            data-section="stack"
+            {% if active_section == 'stack' %}aria-current="page"{% endif %}
+          >Stack</a>
+        </li>
+        <li>
+          <a
+            href="{{ home_prefix }}#sobre-mi"
+            class="nav-link{% if active_section == 'sobre-mi' %} is-active{% endif %}"
+            data-section="sobre-mi"
+            {% if active_section == 'sobre-mi' %}aria-current="page"{% endif %}
+          >Sobre mí</a>
+        </li>
+        <li>
+          <a
+            href="{{ home_prefix }}#contacto"
+            class="nav-link{% if active_section == 'contacto' %} is-active{% endif %}"
+            data-section="contacto"
+            {% if active_section == 'contacto' %}aria-current="page"{% endif %}
+          >Contacto</a>
+        </li>
+      </ul>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="btn btn-ghost btn-sm"
+        aria-label="Cambiar tema claro u oscuro"
+        aria-pressed="false"
+      >
+        Tema
+      </button>
+    </nav>
+  </div>
+</header>

@@ -93,3 +93,17 @@ def test_health_endpoint() -> None:
     payload = response.json()
     assert payload["status"] == "ok"
     assert payload["projects"] >= 1
+
+
+def test_mobile_navigation_and_scroll_motion_hooks_present() -> None:
+    """Verifica elementos de fluidez al scroll y navegación móvil responsive (DEV-02)."""
+    client = TestClient(create_app())
+    html = client.get("/").text
+
+    assert 'id="ambient-glow"' in html
+    assert 'id="scroll-progress"' in html
+    assert 'id="nav-backdrop"' in html
+    assert 'id="section-rail"' in html
+    assert 'id="back-to-top"' in html
+    assert 'id="scroll-cue"' in html
+    assert 'class="menu-toggle-icon"' in html

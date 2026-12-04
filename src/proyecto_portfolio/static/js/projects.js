@@ -15,10 +15,18 @@ function initDemoTabs() {
         btn.setAttribute("aria-selected", String(active));
       });
 
+      if (window.innerWidth <= 768 && typeof tab.scrollIntoView === "function") {
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
       demoPanels.forEach((panel) => {
         const match = panel.dataset.demoPanel === targetIndex;
         panel.hidden = !match;
-        if (!match) {
+        panel.classList.remove("is-entering");
+        if (match) {
+          void panel.offsetWidth;
+          panel.classList.add("is-entering");
+        } else {
           const video = panel.querySelector("video");
           if (video && typeof video.pause === "function") {
             video.pause();
@@ -45,10 +53,23 @@ function initProjects() {
         btn.setAttribute("aria-pressed", String(active));
       });
 
+      if (window.innerWidth <= 768 && typeof button.scrollIntoView === "function") {
+        button.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+
+      let visibleIndex = 0;
       projectCards.forEach((card) => {
         const category = card.dataset.category;
         const visible = selected === "all" || category === selected;
         card.hidden = !visible;
+        card.classList.remove("is-filter-enter");
+        if (visible) {
+          card.classList.add("is-visible");
+          card.style.setProperty("--filter-i", String(visibleIndex));
+          void card.offsetWidth;
+          card.classList.add("is-filter-enter");
+          visibleIndex += 1;
+        }
       });
     });
   });
@@ -129,6 +150,7 @@ function initProjects() {
       demoLink.hidden = true;
     }
 
+    document.body.classList.add("modal-open");
     if (typeof modal.showModal === "function") {
       modal.showModal();
     } else {
@@ -137,6 +159,7 @@ function initProjects() {
   }
 
   function closeProjectModal() {
+    document.body.classList.remove("modal-open");
     if (typeof modal.close === "function") {
       modal.close();
     } else {
@@ -156,6 +179,14 @@ function initProjects() {
   if (closeBtn) {
     closeBtn.addEventListener("click", closeProjectModal);
   }
+
+  modal.addEventListener("cancel", () => {
+    document.body.classList.remove("modal-open");
+  });
+
+  modal.addEventListener("close", () => {
+    document.body.classList.remove("modal-open");
+  });
 
   modal.addEventListener("click", (event) => {
     if (event.target === modal) {

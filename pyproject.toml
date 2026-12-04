@@ -16,6 +16,7 @@ dependencies = [
 proyecto-portfolio = "proyecto_portfolio:main"
 build-static = "proyecto_portfolio.builder:main"
 serve-portfolio = "proyecto_portfolio.app:run_server"
+serve = "proyecto_portfolio.app:run_server"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

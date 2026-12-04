@@ -56,7 +56,7 @@
         </div>
         <div class="stat-chip">
           <span class="stat-value">{{ projects | length }} proyectos</span>
-          <span class="stat-label">IA, sistemas y web</span>
+          <span class="stat-label">IA, gestión y sistemas</span>
         </div>
         {% if has_certifications %}
         <div class="stat-chip">
@@ -71,4 +71,13 @@
       </div>
     </aside>
   </div>
+
+  {% if not only_section %}
+  <div class="container hero-scroll-wrap">
+    <a href="{{ home_prefix }}#proyectos" class="scroll-cue" id="scroll-cue" aria-label="Deslizar hacia proyectos">
+      <span class="scroll-cue-mouse" aria-hidden="true"><span class="scroll-cue-wheel"></span></span>
+      <span class="scroll-cue-text">Desliza para explorar</span>
+    </a>
+  </div>
+  {% endif %}
 </section>

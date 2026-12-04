@@ -2,229 +2,228 @@
 # Edita este archivo para actualizar tus datos personales, AI-licia, proyectos, stack o certificaciones.
 
 site:
-  title: "Portfolio | Ingeniería Informática & IA Local"
-  description: "Portfolio técnico centrado en IA agéntica local (AI-licia), coordinación de proyectos, desarrollo de software y sistemas."
+  title: "Alejandro Cintas | Ingeniería Informática, IA y Gestión Ágil"
+  description: "Portfolio de Alejandro Cintas Jiménez: orquestación de agentes de IA en local (AI-licia), gestión ágil de proyectos y desarrollo en Python."
   lang: "es"
-  base_url: "https://tu-usuario.github.io/proyecto_portfolio"
+  base_url: "https://alexcintas02.github.io/proyecto_portfolio"
 
 profile:
-  name: "Alex Navarro" # [PLACEHOLDER] Cambia por tu nombre real
-  headline: "Estudiante de último año de Ingeniería Informática · IA Agéntica y Sistemas"
-  subheadline: "Diseño agentes de IA locales, herramientas de automatización y software orientado a rendimiento, control total y privacidad."
-  bio: "Estudiante de último curso de Ingeniería Informática apasionado por la inteligencia artificial aplicada en local, la orquestación multi-agente y la ingeniería de software limpia. Disfruto construyendo herramientas propias que multiplican la productividad real —como AI-licia— y entendiendo cada capa del sistema desde la arquitectura hasta el despliegue."
-  location: "Madrid, España (Placeholder)"
-  availability: "Abierto a proyectos de IA, prácticas y roles Junior"
-  email: "tu-email@ejemplo.com"
+  name: "Alejandro Cintas Jiménez"
+  headline: "Ingeniería Informática · Gestión Ágil e IA Aplicada"
+  subheadline: "Construyo flujos de trabajo con agentes de IA en local y organizo proyectos técnicos aplicando Scrum y Kanban."
+  bio: "Estoy terminando Ingeniería Informática en la Universidad de Jaén, tras pasar estancias académicas en Japón y Serbia. Me interesa el punto donde se cruzan la gestión de proyectos técnicos y la inteligencia artificial práctica: bajar requisitos a tareas claras, montar flujos reproducibles y usar agentes de IA manteniendo el control humano sobre lo que se ejecuta en local. Ahora mismo reparto mi tiempo entre el TFG y la evolución de AI-licia."
+  location: "Córdoba, España"
+  availability: "Buscando prácticas en Project Management, metodologías ágiles o IA aplicada"
+  email: "alexcintas02@gmail.com"
   cv_url: null
   og_image: null
   focus_areas:
-    - "Orquestación de agentes locales (Antigravity / LLMs)"
-    - "Automatización de flujos de desarrollo y proyectos"
-    - "Arquitectura backend en Python y sistemas reproducibles"
-    - "Gestión del conocimiento privado (RAG / memoria local)"
+    - "Gestión ágil de proyectos técnicos (Scrum, Kanban y priorización de backlog)"
+    - "Orquestación de agentes de IA en local con supervisión humana (Human-in-the-loop)"
+    - "Arquitectura híbrida de inferencia (modelos locales con Ollama + APIs)"
+    - "Automatización de flujos de trabajo y experimentación reproducible en Python"
   ambitions:
-    - "Evolucionar AI-licia hacia un sistema operativo personal de ingeniería asistida por agentes locales."
-    - "Especializarme en arquitectura de sistemas de IA aplicada, MLOps y herramientas para desarrolladores."
-    - "Participar en equipos técnicos exigentes donde pueda aportar desde el primer día en producto e infraestructura."
-    - "Publicar herramientas open source útiles y bien documentadas para la comunidad."
+    - "Evolucionar AI-licia hacia una herramienta open source fácil de instalar y compatible con distintos agentes de terminal."
+    - "Obtener la certificación Professional Scrum Master (PSM I) y cursar el Máster en Ingeniería de Software e IA en Málaga."
+    - "Incorporarme a un equipo técnico donde pueda crecer hacia roles de Project Management, coordinación de producto o ingeniería de IA."
+    - "Combinar criterio de gestión con base técnica real en arquitectura, datos y despliegue."
   socials:
-    github: "https://github.com/tu-usuario"
-    linkedin: "https://www.linkedin.com/in/tu-usuario"
+    github: "https://github.com/alexcintas02"
+    linkedin: "https://www.linkedin.com/in/alejandro-cintas-jimenez-177977305"
 
 projects:
   # ============================================================================
-  # PROYECTO PRINCIPAL / ESCAPARATE (is_flagship: true)
+  # PROYECTO PRINCIPAL (is_flagship: true)
   # ============================================================================
   - id: "ai-licia"
-    title: "AI-licia — Orquestador Local de IA y Agentes"
-    tagline: "Bot de IA local para coordinar proyectos, lanzar agentes de Antigravity y expandir mi base de conocimiento."
-    description: "AI-licia es mi proyecto escaparate principal: un asistente y centro de mando de IA ejecutado en local que coordina múltiples proyectos en paralelo, delega tareas en agentes de Antigravity dentro de worktrees aislados, gestiona tableros de tareas y consolida conocimiento técnico persistente."
-    problem: "Trabajar en varios repositorios, documentación técnica y experimentos de IA al mismo tiempo fragmentaba el contexto y obligaba a repetir tareas de coordinación, seguimiento y búsqueda de notas."
-    solution: "Arquitectura modular en Python orientada a ejecución local: integra planificación de tareas, despacho controlado de agentes de Antigravity por proyecto, memoria estructurada para expandir conocimiento y flujos automatizados de revisión y validación."
+    title: "AI-licia — Asistente personal y orquestador de proyectos"
+    tagline: "Se trata de un bot autoalojado en Telegram para gestionar tableros Kanban, transcribir notas de voz, curar artículos y lanzar agentes en local."
+    description: "Es el proyecto más completo que he construido por mi cuenta. Corre de forma continua en un portatil dedicado como servidor doméstico accesible por Tailscale y me sirve como centro de trabajo para coordinar el TFG, proyectos paralelos y seguimiento técnico desde el móvil o la terminal."
+    problem: "Trabajar en varios proyectos a la vez me hacía perder contexto entre ideas grabadas en movilidad, tareas pendientes en distintos repositorios y la lectura semanal de novedades en IA y gestión."
+    solution: "Un bot de Telegram en Python orquestado con LangGraph que decide cuándo usar modelos locales (Ollama / Gemma 4) y cuándo usar la API de Gemini. Genera tarjetas en tableros Kanvas, alimenta un RAG propio con enlaces web y despacha tareas acotadas a agentes de Antigravity en worktrees aislados."
     featured: true
     is_flagship: true
     category: "IA"
     tech_stack:
       - "Python"
-      - "Antigravity Agents"
-      - "LLMs Locales"
-      - "FastAPI"
-      - "Pydantic v2"
-      - "Git Worktrees"
-      - "RAG / Memoria Local"
+      - "LangGraph"
+      - "Ollama (Gemma 4)"
+      - "Gemini API"
+      - "Antigravity CLI"
+      - "Kanvas"
+      - "Docker / OrbStack"
+      - "Tailscale & tmux"
+      - "RAG Local"
     highlights:
-      - "Coordinación centralizada de proyectos, prioridades y tareas desde un único flujo local."
-      - "Lanzamiento y supervisión de agentes de Antigravity en entornos aislados por tarea."
-      - "Expansión continua de conocimiento personal y técnico con contexto reutilizable."
-      - "Preparado para conectar capturas, grabaciones de terminal y demos visuales en vivo."
+      - "Desplegado en servidor propio con acceso remoto seguro vía Tailscale y sesiones persistentes en tmux."
+      - "Transcripción de notas de voz desde Telegram convertidas automáticamente en tarjetas y tareas en Kanvas."
+      - "Curación semanal automatizada de artículos sobre IA y gestión de proyectos, además de ingesta web en memoria local."
+      - "Ejecución aislada de agentes de código por tarea usando git worktrees para revisar cada cambio antes de integrarlo."
     demos:
-      - title: "Orquestación de agentes Antigravity"
+      - title: "De nota de voz en Telegram a tablero Kanvas"
+        tag: "Gestión Ágil"
+        media_type: "placeholder"
+        # media_type: "video" # o "image"
+        # src: "static/assets/ailicia-kanvas.mp4"
+        caption: "Clip corto mostrando el envío de una nota de voz en Telegram, su transcripción y la creación automática de tarjetas en el tablero local."
+      - title: "Despacho de agentes en worktrees aislados"
         tag: "Multi-Agente"
         media_type: "placeholder"
-        # Cuando tengas una foto o vídeo real:
-        # media_type: "video" # o "image"
-        # src: "static/assets/ailicia-agentes.mp4" # o "static/images/ailicia-agentes.webp"
-        caption: "Espacio reservado para demo visual (vídeo o captura): cómo AI-licia despacha tareas a agentes de Antigravity, monitoriza su estado y recoge resultados."
-      - title: "Coordinación de proyectos y tablero de tareas"
-        tag: "Gestión de Proyectos"
+        caption: "Captura o vídeo del flujo de delegación controlada: AI-licia lanza un agente sobre una rama aislada y devuelve el resultado para revisión humana."
+      - title: "Curación semanal y base de conocimiento local"
+        tag: "RAG / Radar"
         media_type: "placeholder"
-        caption: "Espacio reservado para foto/vídeo del flujo de planificación: creación de hitos, prioridades, dependencias y trazabilidad de cada proyecto."
-      - title: "Expansión de conocimiento y memoria local"
-        tag: "Knowledge Base"
-        media_type: "placeholder"
-        caption: "Espacio reservado para captura o clip demostrando cómo AI-licia indexa apuntes, decisiones técnicas y contexto para responder y aprender en local."
-    repo_url: "https://github.com/tu-usuario/ai-licia"
+        caption: "Ejemplo del resumen semanal automatizado de artículos técnicos y consulta sobre documentación indexada en local."
+    repo_url: "https://github.com/alexcintas02/ai-licia"
     demo_url: null
     date: "2026-12"
     order: 0
 
   # ============================================================================
-  # PROYECTOS MENORES Y OTROS DESARROLLOS (PLACEHOLDERS)
+  # OTROS PROYECTOS REALES
   # ============================================================================
-  - id: "asistente-estudio-rag"
-    title: "StudyRAG — Buscador Semántico de Apuntes"
-    tagline: "Placeholder · Indexador de PDFs académicos con búsqueda semántica y citas verificables."
-    description: "Prototipo de recuperación aumentada por generación (RAG) para consultar apuntes universitarios en local con enlaces exactos a la página fuente."
-    problem: "Localizar definiciones y teoremas concretos entre cientos de diapositivas PDF resultaba lento."
-    solution: "Pipeline en Python con chunking por secciones, embeddings locales e índice FAISS servido tras FastAPI."
+  - id: "tfg-agentes-llm"
+    title: "Evaluación de Arquitecturas de Agentes LLM (TFG)"
+    tagline: "Entorno reproducible de experimentación con modelos de lenguaje desarrollado como proyecto culmen de mi desarrollo como estudiante de Ingeniería Informática."
+    description: "Trabajo de Fin de Grado centrado en construir y auditar un banco de pruebas automatizado para sistemas conversacionales basados en agentes LLM. Por confidencialidad académica durante la fase de investigación, los detalles del caso de uso permanecen privados."
+    problem: "Evaluar flujos con distintos modelos de lenguaje de forma rigurosa exige aislar dependencias, fijar parámetros de ejecución y medir resultados sin depender de pruebas manuales."
+    solution: "Entorno modular en Python gestionado con uv y pytest, orquestación multi-modelo a través de LiteLLM y planificación dividida en paquetes de trabajo (WP) sobre tableros Kanban."
     featured: true
     category: "TFG"
     tech_stack:
       - "Python"
-      - "FastAPI"
-      - "FAISS"
-      - "Pydantic"
-    highlights:
-      - "Respuestas con cita exacta de documento y página."
-      - "Evaluación reproducible de recuperación con pytest."
-    repo_url: "https://github.com/tu-usuario/study-rag"
-    date: "2026-05"
-    order: 1
-
-  - id: "monitor-servicios-cli"
-    title: "PulseCheck — Monitor CLI de Servicios"
-    tagline: "Placeholder · Utilidad asíncrona en terminal para comprobar latencia y salud de APIs."
-    description: "Herramienta ligera en Python para monitorizar endpoints HTTP de forma concurrente y generar reportes estáticos sin dependencias externas."
-    problem: "Comprobar el estado de servicios personales sin pagar plataformas SaaS de monitorización."
-    solution: "Cliente asíncrono con httpx y asyncio configurado por YAML con exportación automática en GitHub Actions."
-    featured: false
-    category: "Sistemas"
-    tech_stack:
-      - "Python"
-      - "asyncio"
-      - "httpx"
-      - "GitHub Actions"
-    highlights:
-      - "Chequeo paralelo de múltiples servicios en segundos."
-      - "Cero coste de infraestructura."
-    repo_url: "https://github.com/tu-usuario/pulsecheck"
-    date: "2026-02"
-    order: 2
-
-  - id: "proyecto-web-portfolio"
-    title: "Portfolio SSG Data-Driven"
-    tagline: "Placeholder · Esta misma web estática en Python, FastAPI, Jinja2 y Pydantic."
-    description: "Generador estático personal basado en un único archivo YAML validado con Pydantic v2, tests automatizados y despliegue gratuito continuo."
-    problem: "Mantener un portfolio técnico rápido, estético y actualizable en menos de dos minutos sin CMS pesados."
-    solution: "Arquitectura Python SSG con modo oscuro nativo negro/rojo, validación estricta y CI/CD en GitHub Pages."
-    featured: false
-    category: "Web"
-    tech_stack:
-      - "Python"
-      - "FastAPI"
-      - "Jinja2"
-      - "HTML5 / CSS3"
-      - "JavaScript"
-    highlights:
-      - "Validación estricta de contenido antes de publicar."
-      - "Exportación estática reproducible a dist/ a coste 0 €."
-    repo_url: "https://github.com/tu-usuario/proyecto_portfolio"
-    date: "2026-12"
-    order: 3
-
-  - id: "scripts-automatizacion-dev"
-    title: "DevKit — Scripts y Utilidades de Entorno"
-    tagline: "Placeholder · Colección de herramientas CLI para automatizar flujos diarios en macOS y Linux."
-    description: "Repositorio de pequeños scripts y utilidades para agilizar backups locales, gestión de entornos Python y análisis rápido de logs."
-    problem: "Evitar tareas repetitivas de configuración y diagnóstico en distintos proyectos."
-    solution: "Comandos autocontenidos en Python y Bash con documentación mínima y tests de humo."
-    featured: false
-    category: "Herramientas"
-    tech_stack:
-      - "Python"
-      - "Bash"
-      - "Linux / macOS"
+      - "LiteLLM"
+      - "Gemini API"
+      - "uv"
+      - "pytest"
+      - "Kanvas"
       - "Git"
     highlights:
-      - "Ahorro diario en preparación de entornos y diagnóstico."
-    repo_url: "https://github.com/tu-usuario/devkit-cli"
-    date: "2025-10"
-    order: 4
+      - "Desarrollado junto a mis tutores del grupo de investigación SINAI de la Universidad de Jaén."
+      - "Pipeline reproducible para ejecutar evaluaciones comparativas entre modelos comerciales y de pesos abiertos."
+      - "Gestión del proyecto por paquetes de trabajo con registro de incidencias y trazabilidad de experimentos."
+    repo_url: "https://github.com/alexcintas02" # Repositorio privado por confidencialidad académica (enlace al perfil de GitHub para cumplir esquema HttpUrl)
+    date: "2026-11"
+    order: 1
+
+  - id: "kittrack-scrum"
+    title: "KitTrack — Gestión Ágil de Producto (Japón)"
+    tagline: "Planificación y liderazgo Scrum de un sistema de gestión de equipamiento de laboratorio desarrollado íntegramente en inglés."
+    description: "Proyecto final de Ingeniería de Software durante mi estancia en Ritsumeikan University (Osaka). Asumí el rol de Project Manager y Scrum Master para coordinar el diseño funcional y la hoja de ruta de una aplicación de reservas, control de estado e incidencias de material."
+    problem: "Organizar el ciclo completo de un producto con un plazo cerrado de 12 semanas, repartiendo carga realista entre backend, interfaz, QA y Product Owner."
+    solution: "Planificación en 6 sprints de dos semanas con historias de usuario priorizadas, estimación mediante secuencia de Fibonacci, seguimiento visual en Trello y definición de ceremonias Scrum."
+    featured: true
+    category: "Sistemas" # Adaptado al enum ProjectCategory existente (origen en datos_ejemplo.md: "Gestión Ágil")
+    tech_stack:
+      - "Scrum"
+      - "Kanban"
+      - "Trello"
+      - "GitHub"
+      - "Product Backlog"
+      - "Estimación Fibonacci"
+    highlights:
+      - "Coordinación de un equipo de 5 perfiles técnicos y de negocio trabajando en inglés."
+      - "Definición de la visión de producto, 8 historias de usuario priorizadas y desglose por horas de cada sprint."
+      - "Estructuración de Daily Scrums y Sprint Reviews para recoger feedback temprano y ajustar el backlog."
+    repo_url: "https://github.com/alexcintas02" # Sin repositorio público (enlace al perfil de GitHub para cumplir esquema HttpUrl)
+    date: "2026-07"
+    order: 2
+
+  - id: "ia-y-algoritmia"
+    title: "Modelado en PyTorch y Algoritmos Metaheurísticos"
+    tagline: "Asistente de ajedrez basado en ResNet y comparativa empírica de algoritmos de optimización."
+    description: "Colección de desarrollos propios y académicos enfocados en trabajar la base de aprendizaje automático y algoritmia clásica más allá del consumo de APIs."
+    problem: "Entender de primera mano cómo escalan los pipelines de datos para redes neuronales y cómo se comportan las distintas metaheurísticas en problemas combinatorios."
+    solution: "Entrenamiento de una arquitectura convolucional ResNet en PyTorch sobre partidas de ajedrez transformadas de PGN a Parquet, junto con implementaciones en Java y C++ de algoritmos Greedy, Búsqueda Local y Evolutivos."
+    featured: false
+    category: "IA"
+    tech_stack:
+      - "Python"
+      - "PyTorch"
+      - "Parquet"
+      - "Java"
+      - "C++"
+      - "Algoritmos Evolutivos"
+    highlights:
+      - "Preprocesado masivo de datasets de partidas PGN a formato Parquet para entrenamiento eficiente en PyTorch."
+      - "Implementación y análisis empírico de algoritmos Greedy, Local Search y evolutivos (OX2, MOC y selección por torneo)."
+    repo_url: "https://github.com/alexcintas02" # Sin repositorio público (enlace al perfil de GitHub para cumplir esquema HttpUrl)
+    date: "2026-11"
+    order: 3
 
 skills:
-  - name: "IA, Agentes y Datos"
+  - name: "Gestión Ágil y Producto"
     items:
-      - "Orquestación Multi-Agente"
-      - "LLMs Locales"
+      - "Scrum"
+      - "Kanban"
+      - "Gestión de Backlogs"
+      - "Trello & Redmine"
+      - "Kanvas"
+      - "Documentación Técnica"
+  - name: "IA y Orquestación de Agentes"
+    items:
+      - "LangGraph"
+      - "Ollama (LLMs locales)"
+      - "LiteLLM"
       - "RAG / Embeddings"
-      - "Prompt Engineering"
-      - "scikit-learn"
-      - "Pandas"
-  - name: "Lenguajes"
+      - "PyTorch"
+      - "Langfuse"
+  - name: "Lenguajes y Datos"
     items:
       - "Python"
-      - "SQL"
-      - "JavaScript / TypeScript"
-      - "C / C++"
+      - "C++"
+      - "Java"
+      - "SQL / SQLite"
+      - "Pandas"
       - "Bash"
-  - name: "Backend y Web"
-    items:
-      - "FastAPI"
-      - "Pydantic v2"
-      - "Jinja2"
-      - "APIs REST"
-      - "HTML5 / CSS3"
-  - name: "Sistemas y DevOps"
+  - name: "Sistemas y Flujo de Desarrollo"
     items:
       - "Git & Git Worktrees"
-      - "Docker"
-      - "Linux / macOS"
-      - "GitHub Actions"
+      - "Docker / OrbStack"
+      - "Linux / macOS (Zsh)"
+      - "Tailscale & tmux"
       - "uv & pytest"
+      - "Inglés (C1)"
 
 education:
-  - institution: "Universidad Politécnica (Placeholder)"
+  - institution: "Universidad de Jaén (UJA)"
     degree: "Grado en Ingeniería Informática"
-    specialty: "Inteligencia Artificial e Ingeniería del Software"
+    specialty: "Ingeniería del Software e Inteligencia Artificial"
     start_year: 2022
-    expected_graduation: 2026
-    thesis_title: "Orquestación local de agentes de IA y gestión del conocimiento (Placeholder TFG)"
-    thesis_summary: "Diseño y evaluación de una arquitectura modular para coordinar tareas de desarrollo y recuperación de conocimiento de forma privada en local."
+    expected_graduation: 2027
+    thesis_title: "Evaluación automatizada de arquitecturas de agentes LLM"
+    thesis_summary: "Diseño de un entorno reproducible para experimentar y evaluar sistemas basados en modelos de lenguaje dentro del grupo de investigación SINAI."
     highlights:
-      - "Enfoque práctico en Sistemas, Inteligencia Artificial e Ingeniería del Software."
-      - "Desarrollo continuo de proyectos propios fuera del currículo académico."
+      - "Estancia académica internacional en Ritsumeikan University (Osaka, Japón · Kansai Program, 2026)."
+      - "Estancia Erasmus+ en University of Kragujevac (Serbia, 2025–2026)."
+      - "Colaboración en investigación con el grupo SINAI (UJA) y competencia profesional en inglés (C1)."
 
 certifications:
-  - name: "Python & Testing Profesional (Placeholder)"
-    issuer: "Plataforma / Entidad Formadora"
-    status: "Obtenido"
-    date: "2025-11"
-    notes: "Fundamentos avanzados de arquitectura en Python, tipado estático y pytest."
-  - name: "Fundamentos de Docker y Contenedores (Placeholder)"
-    issuer: "Plataforma / Entidad Formadora"
-    status: "Obtenido"
-    date: "2026-02"
-    notes: "Empaquetado reproducible, redes locales y despliegue de servicios."
-  - name: "AWS Certified Cloud Practitioner / Cloud Fundamentals (Placeholder)"
-    issuer: "Amazon Web Services"
+  - name: "Professional Scrum Master I (PSM I)"
+    issuer: "Scrum.org"
     status: "En curso"
-    date: "Previsto 2026"
-    notes: "Preparando fundamentos de arquitectura cloud, seguridad e infraestructura."
-  - name: "Especialización en Sistemas Agénticos y MLOps (Placeholder)"
-    issuer: "Certificación Objetivo"
+    date: "Previsto 2027"
+    notes: "Preparación del examen oficial para acreditar conocimientos en Scrum y gestión ágil de equipos."
+  - name: "Introducción a la Inteligencia Artificial"
+    issuer: "DataHack"
+    status: "Obtenido"
+    date: "Completado"
+    notes: "Fundamentos de aprendizaje automático, datos y casos de uso aplicados de IA."
+  - name: "Introducción a Linux"
+    issuer: "Mastermind"
+    status: "Obtenido"
+    date: "Completado"
+    notes: "Administración básica de sistemas Unix/Linux, permisos, terminal y flujo en servidor."
+  - name: "Introducción a la Ciberseguridad"
+    issuer: "Mastermind"
+    status: "Obtenido"
+    date: "Completado"
+    notes: "Principios de seguridad en redes, sistemas y buenas prácticas técnicas."
+  - name: "Especialización en Sistemas Agénticos y Project Management IT"
+    issuer: "Formación Objetivo"
     status: "Pendiente"
-    date: "Objetivo 2026-2027"
-    notes: "Evaluación de agentes, observabilidad de LLMs y despliegue en producción."
+    date: "Objetivo 2027"
+    notes: "Evaluación y observabilidad de LLMs junto con formación avanzada en gestión de proyectos."
 
 # Sección opcional (RF-10): si está vacía no se renderiza en la web.
 experience: []

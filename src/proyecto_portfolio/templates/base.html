@@ -36,13 +36,27 @@
   </script>
 </head>
 <body>
+  <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
   {% include "partials/navbar.html" %}
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <nav class="section-rail" id="section-rail" aria-label="Navegación rápida de secciones" hidden></nav>
 
   <main id="contenido-principal">
     {% block content %}{% endblock %}
   </main>
+
+  <button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Volver arriba"
+    hidden
+  >
+    <span aria-hidden="true">↑</span>
+  </button>
 
   {% include "partials/footer.html" %}
 

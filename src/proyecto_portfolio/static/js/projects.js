@@ -1,6 +1,37 @@
-/* Filtrado por categoría y modal de detalle de proyectos */
+/* Filtrado por categoría, selector de demos visuales y modal de detalle */
+
+function initDemoTabs() {
+  const demoTabs = document.querySelectorAll(".demo-tab");
+  const demoPanels = document.querySelectorAll(".demo-panel");
+  if (!demoTabs.length || !demoPanels.length) return;
+
+  demoTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetIndex = tab.dataset.demoIndex;
+
+      demoTabs.forEach((btn) => {
+        const active = btn === tab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      demoPanels.forEach((panel) => {
+        const match = panel.dataset.demoPanel === targetIndex;
+        panel.hidden = !match;
+        if (!match) {
+          const video = panel.querySelector("video");
+          if (video && typeof video.pause === "function") {
+            video.pause();
+          }
+        }
+      });
+    });
+  });
+}
 
 function initProjects() {
+  initDemoTabs();
+
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
 

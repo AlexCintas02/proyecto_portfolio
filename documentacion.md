@@ -103,38 +103,144 @@ En lugar de mezclar datos personales dentro de código HTML o depender de bases 
 
 ```text
 proyecto_portfolio/
-├── pyproject.toml              # Configuración del proyecto y dependencias gestionadas con uv
-├── .env.example                # Plantilla de variables de entorno
-├── documentacion.md            # Este documento (investigación, stack, scope y requisitos)
+├── pyproject.toml                       # Configuración del proyecto y dependencias gestionadas con uv
+├── .env.example                         # Plantilla de variables de entorno
+├── documentacion.md                     # Investigación, stack, scope, requisitos y validación de tipos
+├── bitacora.md                          # Bitácora técnica, justificación del stack y plan archivo por archivo
+├── .github/
+│   └── workflows/
+│       └── ci-deploy.yml                # Pipeline CI/CD gratuito (pytest, Ruff, build_static, Pages)
 ├── data/
-│   └── portfolio.yaml          # Fuente única de verdad (perfil, proyectos, skills, enlaces)
-├── docs/                       # Documentación técnica complementaria y guías
+│   └── portfolio.yaml                   # Fuente única de verdad (perfil, proyectos, skills, formación, experiencia)
+├── docs/                                # Documentación técnica complementaria y guías
+│   ├── README.md
+│   ├── arquitectura_datos.md            # Documento de arquitectura de datos y esquemas Pydantic v2
+│   ├── guia_contenido.md                # Guía rápida de edición de data/portfolio.yaml
+│   └── guia_despliegue.md               # Guía de despliegue gratuito en GitHub Pages / Cloudflare Pages
 ├── src/
-│   ├── main.py                 # Punto de entrada principal / arranque
+│   ├── main.py                          # Punto de entrada principal / arranque
 │   └── proyecto_portfolio/
 │       ├── __init__.py
-│       ├── config.py           # Carga de configuración desde variables de entorno
-│       ├── models.py           # Esquemas Pydantic (Profile, Project, Skill, Education...)
-│       ├── loader.py           # Carga y validación de data/portfolio.yaml
-│       ├── app.py              # Aplicación FastAPI y rutas de renderizado
-│       ├── builder.py          # Exportador a sitio estático (dist/)
-│       ├── templates/          # Plantillas Jinja2 modularizadas (base, hero, projects, about...)
-│       └── static/             # CSS, JS (Lenis + GSAP), imágenes optimizadas, CV PDF
+│       ├── config.py                    # Carga de configuración desde variables de entorno
+│       ├── models.py                    # Esquemas Pydantic v2 (Profile, Project, Experience, SkillCategory, Education...)
+│       ├── loader.py                    # Carga y validación de data/portfolio.yaml
+│       ├── app.py                       # Aplicación FastAPI y rutas de renderizado
+│       ├── builder.py                   # Exportador a sitio estático (dist/)
+│       ├── templates/                   # Plantillas Jinja2 modularizadas
+│       │   ├── base.html
+│       │   ├── index.html
+│       │   └── partials/
+│       │       ├── navbar.html
+│       │       ├── hero.html
+│       │       ├── projects.html
+│       │       ├── project_modal.html
+│       │       ├── skills.html
+│       │       ├── about.html
+│       │       ├── contact.html
+│       │       └── footer.html
+│       └── static/                      # CSS, JS (Lenis + GSAP), imágenes optimizadas, CV PDF
+│           ├── css/
+│           │   └── styles.css
+│           ├── js/
+│           │   ├── main.js
+│           │   ├── animations.js
+│           │   ├── projects.js
+│           │   └── theme.js
+│           ├── images/
+│           │   └── .gitkeep
+│           └── assets/
+│               └── .gitkeep
 └── tests/
-    ├── test_smoke.py           # Test de humo inicial (verificación del entorno y arranque)
-    ├── test_models.py          # Validación de esquemas Pydantic y datos del portfolio
-    └── test_render.py          # Verificación de rutas y renderizado HTML
+    ├── test_smoke.py                    # Test de humo inicial (verificación del entorno y arranque)
+    ├── test_models.py                   # Validación de esquemas Pydantic y reglas de tipos
+    ├── test_loader.py                   # Tests de lectura YAML y gestión de errores
+    ├── test_render.py                   # Verificación de rutas y renderizado HTML
+    └── test_builder.py                  # Verificación de generación estática (dist/)
 ```
 
-### 4.2 Modelo de Datos Simplificado (`data/portfolio.yaml`)
+### 4.2 Modelo de Datos y Validación de Tipos (`data/portfolio.yaml`)
 
-Para que actualizar cualquier dato lleve menos de 2 minutos, toda la información visible del sitio se alimenta de un esquema validado con Pydantic:
+Para que actualizar cualquier dato lleve menos de 2 minutos sin riesgo de romper la web, toda la información visible del sitio se alimenta de un esquema validado con **Pydantic v2** (`ConfigDict(extra="forbid", str_strip_whitespace=True)`). La especificación completa de la arquitectura de datos reside en [`docs/arquitectura_datos.md`](docs/arquitectura_datos.md).
 
-- **`profile`**: nombre, titular (*"Estudiante de último año de Ingeniería Informática"*), subtítulo orientado a valor, ubicación, disponibilidad (prácticas / TFG / junior), foto/avatar, enlace al CV en PDF, correo y redes (GitHub, LinkedIn).
-- **`projects`** *(entidad prioritaria)*: lista ordenada de proyectos con `id`, `title`, `tagline`, `description`, `featured` (bool), `category` (ej. `IA`, `Web`, `Sistemas`, `TFG`), `tech_stack` (lista de tecnologías), `highlights` (logros/métricas clave), `repo_url`, `demo_url` (opcional), `image` / `preview` y `date`.
-- **`skills`**: categorías agrupadas (Lenguajes, IA/Datos, Desarrollo Web, Herramientas y DevOps) sin barras de porcentaje subjetivas.
-- **`education`**: universidad, grado en Ingeniería Informática, año esperado de graduación, mención/especialidad y Trabajo de Fin de Grado (TFG).
-- **`experience`** *(opcional y secundaria)*: sección colapsada u oculta automáticamente si la lista está vacía, respetando la prioridad absoluta de proyectos.
+#### Resumen de Entidades
+- **`profile`** (`Profile`, obligatorio): nombre, titular (*"Estudiante de último año de Ingeniería Informática"*), subtítulo orientado a valor, bio, ubicación, disponibilidad, correo (`EmailStr`), avatar, enlace al CV en PDF, imagen OpenGraph y `socials` (`SocialLinks` con `github: HttpUrl` obligatorio).
+- **`projects`** (`list[Project]`, obligatorio, `min_length=1`, *entidad prioritaria*): lista ordenada de proyectos con `id` (slug único), `title`, `tagline`, `description`, `problem` y `solution` (opcionales para vista detallada), `featured` (`bool`), `category` (`ProjectCategory`), `tech_stack` (lista única no vacía), `highlights`, `repo_url` (`HttpUrl`), `demo_url` (`HttpUrl | None`), `image`, `date` (`YYYY` o `YYYY-MM`) y `order` (`int >= 0`).
+- **`skills`** (`list[SkillCategory]`, obligatorio, `min_length=1`): categorías agrupadas (`name`, `items`) sin barras de porcentaje subjetivas.
+- **`education`** (`list[Education]`, obligatorio, `min_length=1`): institución, grado, especialidad opcional, años (`start_year <= expected_graduation`), título/resumen de TFG y logros.
+- **`experience`** (`list[Experience]`, opcional, `default=[]`): sección oculta automáticamente si la lista está vacía (RF-10), respetando la prioridad absoluta de proyectos.
+
+#### Validación de Tipos de Datos — Esquemas Clave (`Project` y `Experience`)
+
+| Entidad | Campo | Tipo Pydantic v2 | Obligatorio | Restricciones y Validación |
+| :--- | :--- | :--- | :---: | :--- |
+| **`Project`** | `id` | `str` | Sí | Slug único (`^[a-z0-9]+(?:-[a-z0-9]+)*$`) |
+| **`Project`** | `title` | `str` | Sí | `min_length=2`, `max_length=100` |
+| **`Project`** | `tagline` | `str` | Sí | `min_length=5`, `max_length=160` |
+| **`Project`** | `description` | `str` | Sí | `min_length=20`, `max_length=2000` |
+| **`Project`** | `problem` / `solution` | `str \| None` | No | `max_length=1000` / `max_length=1200` |
+| **`Project`** | `featured` | `bool` | No (`False`) | Bandera booleana para destaque en Bento Grid |
+| **`Project`** | `category` | `ProjectCategory` (`StrEnum`) | Sí | `IA`, `Web`, `Sistemas`, `TFG`, `Datos`, `DevOps`, `Herramientas` |
+| **`Project`** | `tech_stack` | `list[str]` | Sí | `min_length=1`, `max_length=15`, sin elementos vacíos ni duplicados |
+| **`Project`** | `highlights` | `list[str]` | No (`[]`) | `max_length=6` |
+| **`Project`** | `repo_url` | `HttpUrl` | Sí | URL HTTP/HTTPS válida hacia el repositorio |
+| **`Project`** | `demo_url` | `HttpUrl \| None` | No | URL HTTP/HTTPS válida si está presente |
+| **`Project`** | `image` | `str \| None` | No | Ruta relativa bajo `static/images/` o URL (`max_length=255`) |
+| **`Project`** | `date` | `str` | Sí | Patrón `^\d{4}(?:-(?:0[1-9]|1[0-2]))?$` (`YYYY` o `YYYY-MM`) |
+| **`Project`** | `order` | `int` | No (`0`) | Entero `>= 0` |
+| **`Experience`** | `id` | `str` | Sí | Slug único (`^[a-z0-9]+(?:-[a-z0-9]+)*$`) |
+| **`Experience`** | `role` | `str` | Sí | `min_length=2`, `max_length=100` |
+| **`Experience`** | `organization` | `str` | Sí | `min_length=2`, `max_length=120` |
+| **`Experience`** | `location` | `str \| None` | No | `max_length=100` |
+| **`Experience`** | `start_date` | `str` | Sí | Patrón estricto `^\d{4}-(?:0[1-9]|1[0-2])$` (`YYYY-MM`) |
+| **`Experience`** | `end_date` | `str \| None` | No (`None`) | Patrón `YYYY-MM` y `end_date >= start_date` (`None` = Actualidad) |
+| **`Experience`** | `summary` | `str` | Sí | `min_length=10`, `max_length=800` |
+| **`Experience`** | `highlights` | `list[str]` | No (`[]`) | `max_length=5` |
+| **`Experience`** | `tech_stack` | `list[str]` | No (`[]`) | `max_length=12` |
+| **`Experience`** | `organization_url` | `HttpUrl \| None` | No | URL HTTP/HTTPS válida si está presente |
+
+#### Esquemas Pydantic v2 de Referencia (`Project` y `Experience`)
+
+```python
+class ProjectCategory(StrEnum):
+    IA = "IA"
+    WEB = "Web"
+    SISTEMAS = "Sistemas"
+    TFG = "TFG"
+    DATOS = "Datos"
+    DEVOPS = "DevOps"
+    HERRAMIENTAS = "Herramientas"
+
+
+class Project(StrictModel):
+    id: str = Field(..., pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    title: str = Field(..., min_length=2, max_length=100)
+    tagline: str = Field(..., min_length=5, max_length=160)
+    description: str = Field(..., min_length=20, max_length=2000)
+    problem: str | None = Field(default=None, max_length=1000)
+    solution: str | None = Field(default=None, max_length=1200)
+    featured: bool = False
+    category: ProjectCategory
+    tech_stack: list[str] = Field(..., min_length=1, max_length=15)
+    highlights: list[str] = Field(default_factory=list, max_length=6)
+    repo_url: HttpUrl
+    demo_url: HttpUrl | None = None
+    image: str | None = Field(default=None, max_length=255)
+    date: str = Field(..., pattern=r"^\d{4}(?:-(?:0[1-9]|1[0-2]))?$")
+    order: int = Field(default=0, ge=0)
+
+
+class Experience(StrictModel):
+    id: str = Field(..., pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+    role: str = Field(..., min_length=2, max_length=100)
+    organization: str = Field(..., min_length=2, max_length=120)
+    location: str | None = Field(default=None, max_length=100)
+    start_date: str = Field(..., pattern=r"^\d{4}-(?:0[1-9]|1[0-2])$")
+    end_date: str | None = Field(default=None, pattern=r"^\d{4}-(?:0[1-9]|1[0-2])$")
+    summary: str = Field(..., min_length=10, max_length=800)
+    highlights: list[str] = Field(default_factory=list, max_length=5)
+    tech_stack: list[str] = Field(default_factory=list, max_length=12)
+    organization_url: HttpUrl | None = None
+```
 
 ---
 

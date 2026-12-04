@@ -1,0 +1,35 @@
+{
+  "kanvas": 1,
+  "title": "proyecto_portfolio",
+  "groups": [
+    {
+      "id": "PREP",
+      "name": "Preparación"
+    },
+    {
+      "id": "DEV",
+      "name": "Desarrollo"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Bootstrap del Stack Técnico",
+      "state": "proposed",
+      "group": "PREP",
+      "at": "2026-12-04T15:21:01Z",
+      "by": "ailicia",
+      "desc": "**Prioridad:** critical\n\n## Prompt del agente\nActúa como un Senior Software Engineer. Inicializa un proyecto de Python utilizando `uv`. Crea la siguiente estructura de directorios: `src/`, `tests/`, `docs/`, y `requirements.txt`. Configura un archivo `.env.example` con variables básicas. Crea un archivo `src/main.py` que imprima 'Portfolio initialized' y un test en `tests/test_init.py` que verifique que la función de inicio se ejecuta correctamente. Ejecuta `uv run pytest` para validar que todo esté en orden.\n\n## Criterios de aceptación\n- [ ] Proyecto inicializado con `uv` y estructura de carpetas `src/`, `tests/`, `docs/`.\n- [ ] Archivo `.env.example` presente.\n- [ ] Test de humo inicial pasando con `uv run pytest`."
+    },
+    {
+      "id": "T-02",
+      "title": "Estructura de Componentes y Layout",
+      "state": "proposed",
+      "group": "DEV",
+      "deps": ["T-01"],
+      "at": "2026-12-04T15:21:01Z",
+      "by": "ailicia",
+      "desc": "**Prioridad:** high\n\n## Prompt del agente\nActúa como un Frontend Engineer especializado en Python/Web frameworks. Implementa la estructura básica del portfolio en la carpeta `src/`. Crea un componente para la sección 'Hero' (introducción) y una sección de 'Proyectos' que acepte una lista de objetos (nombre, descripción, link). Asegúrate de que el código esté modularizado y utiliza tipos de datos de Pydantic para validar la entrada de datos de los proyectos. Verifica la implementación con un test unitario que valide que la estructura de datos del portfolio es correcta.\n\n## Criterios de aceptación\n- [ ] Componente de navegación y hero section implementados.\n- [ ] Ruta de navegación funcional para secciones de 'Proyectos' y 'Sobre mí'.\n- [ ] Test de renderizado básico pasando."
+    }
+  ]
+}

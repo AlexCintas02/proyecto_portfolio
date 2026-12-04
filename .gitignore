@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.py[oc]
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Entorno y sistema
+.env
+.DS_Store

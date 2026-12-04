@@ -1,0 +1,18 @@
+[project]
+name = "proyecto-portfolio"
+version = "0.1.0"
+description = "Portfolio web interactivo para estudiante de último año de Ingeniería Informática"
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+proyecto-portfolio = "proyecto_portfolio:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

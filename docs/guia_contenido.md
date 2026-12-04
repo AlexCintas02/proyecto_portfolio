@@ -39,6 +39,20 @@ uv run serve-portfolio
 uv run build-static
 ```
 
-## 3. Experiencia laboral opcional
+## 3. Añadir fotos o vídeos a las demos de AI-licia
+
+Guarda tus capturas en `src/proyecto_portfolio/static/images/` o tus vídeos cortos en `src/proyecto_portfolio/static/assets/` y actualiza el bloque `demos:` del proyecto `ai-licia` en `data/portfolio.yaml`:
+
+```yaml
+    demos:
+      - title: "Orquestación de agentes Antigravity"
+        tag: "Multi-Agente"
+        media_type: "video" # "image" | "video" | "placeholder"
+        src: "static/assets/ailicia-agentes.mp4"
+        poster: "static/images/ailicia-poster.webp" # Opcional para vídeos
+        caption: "Demostración del lanzamiento de agentes en worktrees aislados."
+```
+
+## 4. Experiencia laboral opcional
 
 Si `experience: []` está vacío, la sección de experiencia se oculta automáticamente en la web. Cuando quieras añadir prácticas o empleo, añade una entrada con `id`, `role`, `organization`, `start_date` (`YYYY-MM`), `end_date` (`YYYY-MM` o `null`) y `summary`.

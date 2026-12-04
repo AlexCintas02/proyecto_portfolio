@@ -1,12 +1,106 @@
-<section id="sobre-mi" class="section" data-animate>
+<section id="trayectoria" class="section" data-animate>
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Sobre mí</h2>
-      <p class="about-bio">{{ profile.bio }}</p>
+      <p class="section-kicker">// 04 · Perfil, Ambiciones y Certificaciones</p>
+      <h2 class="section-title">Trayectoria, objetivos y credenciales</h2>
+      <p class="about-bio">
+        Visión técnica, metas profesionales, formación universitaria y estado de certificaciones (datos iniciales editables en <code>data/portfolio.yaml</code>).
+      </p>
     </div>
 
-    <div class="about-block">
-      <h3 class="subsection-title">Formación académica</h3>
+    {% if profile.ambitions %}
+    <div class="about-block" id="ambiciones">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Ambiciones y próximos objetivos</h3>
+      </div>
+      <div class="ambitions-grid">
+        {% for goal in profile.ambitions %}
+        <article class="card ambition-card">
+          <span class="ambition-index">0{{ loop.index }}</span>
+          <p class="ambition-text">{{ goal }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if has_certifications %}
+    <div class="about-block" id="certificaciones">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Certificaciones obtenidas y pendientes</h3>
+      </div>
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-top">
+            <h4 class="card-title">Obtenidas</h4>
+            <span class="tag tag-status-ok">{{ obtained_certifications | length }}</span>
+          </div>
+          {% if obtained_certifications %}
+          <div class="stack-list">
+            {% for cert in obtained_certifications %}
+            <article class="cert-item">
+              <div class="card-top">
+                <span class="cert-name">{{ cert.name }}</span>
+                <span class="tag tag-status-ok">{{ cert.status.value }}</span>
+              </div>
+              <p class="muted">
+                {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
+              </p>
+              {% if cert.notes %}
+              <p class="card-desc">{{ cert.notes }}</p>
+              {% endif %}
+              {% if cert.credential_url %}
+              <a
+                href="{{ cert.credential_url }}"
+                class="nav-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver credencial →
+              </a>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="muted">Sin certificaciones obtenidas registradas todavía.</p>
+          {% endif %}
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h4 class="card-title">En curso y pendientes</h4>
+            <span class="tag tag-status-pending">{{ pending_certifications | length }}</span>
+          </div>
+          {% if pending_certifications %}
+          <div class="stack-list">
+            {% for cert in pending_certifications %}
+            <article class="cert-item">
+              <div class="card-top">
+                <span class="cert-name">{{ cert.name }}</span>
+                <span class="tag tag-status-pending">{{ cert.status.value }}</span>
+              </div>
+              <p class="muted">
+                {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
+              </p>
+              {% if cert.notes %}
+              <p class="card-desc">{{ cert.notes }}</p>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="muted">Sin certificaciones pendientes registradas.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="about-block" id="formacion">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Formación académica</h3>
+      </div>
       <div class="stack-list">
         {% for edu in education %}
         <article class="card">
@@ -41,7 +135,9 @@
 
     {% if has_experience %}
     <div class="about-block" id="experiencia">
-      <h3 class="subsection-title">Experiencia</h3>
+      <div class="subsection-header">
+        <h3 class="subsection-title">Experiencia</h3>
+      </div>
       <div class="stack-list">
         {% for exp in experience %}
         <article class="card">

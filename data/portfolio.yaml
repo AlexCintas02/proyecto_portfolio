@@ -1,33 +1,92 @@
 # Fuente única de verdad del portfolio.
-# Edita este archivo para actualizar tus datos, proyectos o formación.
+# Edita este archivo para actualizar tus datos personales, AI-licia, proyectos, stack o certificaciones.
 
 site:
-  title: "Alex Navarro — Portfolio de Ingeniería Informática"
-  description: "Portfolio de proyectos técnicos de estudiante de último año de Ingeniería Informática: IA, desarrollo web y sistemas."
+  title: "Portfolio | Ingeniería Informática & IA Local"
+  description: "Portfolio técnico centrado en IA agéntica local (AI-licia), coordinación de proyectos, desarrollo de software y sistemas."
   lang: "es"
-  base_url: "https://alexnavarro.github.io/proyecto_portfolio"
+  base_url: "https://tu-usuario.github.io/proyecto_portfolio"
 
 profile:
-  name: "Alex Navarro"
-  headline: "Estudiante de último año de Ingeniería Informática"
-  subheadline: "Construyo aplicaciones web rápidas, herramientas con IA aplicada y sistemas bien probados."
-  bio: "Estudiante de 4.º curso de Ingeniería Informática enfocado en ingeniería de software, inteligencia artificial aplicada y arquitectura backend en Python. Me gusta convertir problemas reales en proyectos funcionales, medibles y fáciles de mantener."
-  location: "Madrid, España"
-  availability: "Disponible para prácticas / rol Junior"
-  email: "alex.navarro@ejemplo.com"
+  name: "Alex Navarro" # [PLACEHOLDER] Cambia por tu nombre real
+  headline: "Estudiante de último año de Ingeniería Informática · IA Agéntica y Sistemas"
+  subheadline: "Diseño agentes de IA locales, herramientas de automatización y software orientado a rendimiento, control total y privacidad."
+  bio: "Estudiante de último curso de Ingeniería Informática apasionado por la inteligencia artificial aplicada en local, la orquestación multi-agente y la ingeniería de software limpia. Disfruto construyendo herramientas propias que multiplican la productividad real —como AI-licia— y entendiendo cada capa del sistema desde la arquitectura hasta el despliegue."
+  location: "Madrid, España (Placeholder)"
+  availability: "Abierto a proyectos de IA, prácticas y roles Junior"
+  email: "tu-email@ejemplo.com"
   cv_url: null
   og_image: null
+  focus_areas:
+    - "Orquestación de agentes locales (Antigravity / LLMs)"
+    - "Automatización de flujos de desarrollo y proyectos"
+    - "Arquitectura backend en Python y sistemas reproducibles"
+    - "Gestión del conocimiento privado (RAG / memoria local)"
+  ambitions:
+    - "Evolucionar AI-licia hacia un sistema operativo personal de ingeniería asistida por agentes locales."
+    - "Especializarme en arquitectura de sistemas de IA aplicada, MLOps y herramientas para desarrolladores."
+    - "Participar en equipos técnicos exigentes donde pueda aportar desde el primer día en producto e infraestructura."
+    - "Publicar herramientas open source útiles y bien documentadas para la comunidad."
   socials:
-    github: "https://github.com/alexnavarro"
-    linkedin: "https://www.linkedin.com/in/alexnavarro"
+    github: "https://github.com/tu-usuario"
+    linkedin: "https://www.linkedin.com/in/tu-usuario"
 
 projects:
+  # ============================================================================
+  # PROYECTO PRINCIPAL / ESCAPARATE (is_flagship: true)
+  # ============================================================================
+  - id: "ai-licia"
+    title: "AI-licia — Orquestador Local de IA y Agentes"
+    tagline: "Bot de IA local para coordinar proyectos, lanzar agentes de Antigravity y expandir mi base de conocimiento."
+    description: "AI-licia es mi proyecto escaparate principal: un asistente y centro de mando de IA ejecutado en local que coordina múltiples proyectos en paralelo, delega tareas en agentes de Antigravity dentro de worktrees aislados, gestiona tableros de tareas y consolida conocimiento técnico persistente."
+    problem: "Trabajar en varios repositorios, documentación técnica y experimentos de IA al mismo tiempo fragmentaba el contexto y obligaba a repetir tareas de coordinación, seguimiento y búsqueda de notas."
+    solution: "Arquitectura modular en Python orientada a ejecución local: integra planificación de tareas, despacho controlado de agentes de Antigravity por proyecto, memoria estructurada para expandir conocimiento y flujos automatizados de revisión y validación."
+    featured: true
+    is_flagship: true
+    category: "IA"
+    tech_stack:
+      - "Python"
+      - "Antigravity Agents"
+      - "LLMs Locales"
+      - "FastAPI"
+      - "Pydantic v2"
+      - "Git Worktrees"
+      - "RAG / Memoria Local"
+    highlights:
+      - "Coordinación centralizada de proyectos, prioridades y tareas desde un único flujo local."
+      - "Lanzamiento y supervisión de agentes de Antigravity en entornos aislados por tarea."
+      - "Expansión continua de conocimiento personal y técnico con contexto reutilizable."
+      - "Preparado para conectar capturas, grabaciones de terminal y demos visuales en vivo."
+    demos:
+      - title: "Orquestación de agentes Antigravity"
+        tag: "Multi-Agente"
+        media_type: "placeholder"
+        # Cuando tengas una foto o vídeo real:
+        # media_type: "video" # o "image"
+        # src: "static/assets/ailicia-agentes.mp4" # o "static/images/ailicia-agentes.webp"
+        caption: "Espacio reservado para demo visual (vídeo o captura): cómo AI-licia despacha tareas a agentes de Antigravity, monitoriza su estado y recoge resultados."
+      - title: "Coordinación de proyectos y tablero de tareas"
+        tag: "Gestión de Proyectos"
+        media_type: "placeholder"
+        caption: "Espacio reservado para foto/vídeo del flujo de planificación: creación de hitos, prioridades, dependencias y trazabilidad de cada proyecto."
+      - title: "Expansión de conocimiento y memoria local"
+        tag: "Knowledge Base"
+        media_type: "placeholder"
+        caption: "Espacio reservado para captura o clip demostrando cómo AI-licia indexa apuntes, decisiones técnicas y contexto para responder y aprender en local."
+    repo_url: "https://github.com/tu-usuario/ai-licia"
+    demo_url: null
+    date: "2026-12"
+    order: 0
+
+  # ============================================================================
+  # PROYECTOS MENORES Y OTROS DESARROLLOS (PLACEHOLDERS)
+  # ============================================================================
   - id: "asistente-estudio-rag"
-    title: "StudyRAG — Asistente de Apuntes Universitarios"
-    tagline: "Buscador semántico y resumen de PDFs académicos con citas verificables."
-    description: "Aplicación de recuperación aumentada por generación (RAG) diseñada para indexar apuntes y artículos en PDF, responder preguntas en lenguaje natural y enlazar exactamente la página de origen."
-    problem: "Revisar cientos de páginas de diapositivas y PDFs antes de exámenes hacía lento localizar definiciones y demostraciones exactas."
-    solution: "Pipeline en Python que trocea PDFs por secciones, genera embeddings locales, indexa en SQLite/FAISS y expone una API FastAPI con citas por número de página."
+    title: "StudyRAG — Buscador Semántico de Apuntes"
+    tagline: "Placeholder · Indexador de PDFs académicos con búsqueda semántica y citas verificables."
+    description: "Prototipo de recuperación aumentada por generación (RAG) para consultar apuntes universitarios en local con enlaces exactos a la página fuente."
+    problem: "Localizar definiciones y teoremas concretos entre cientos de diapositivas PDF resultaba lento."
+    solution: "Pipeline en Python con chunking por secciones, embeddings locales e índice FAISS servido tras FastAPI."
     featured: true
     category: "TFG"
     tech_stack:
@@ -35,130 +94,137 @@ projects:
       - "FastAPI"
       - "FAISS"
       - "Pydantic"
-      - "Docker"
     highlights:
-      - "Reducción del tiempo de consulta de apuntes con respuestas citadas por página."
-      - "Evaluación automatizada de precisión de recuperación con pytest."
-    repo_url: "https://github.com/alexnavarro/study-rag"
-    demo_url: "https://study-rag.pages.dev"
+      - "Respuestas con cita exacta de documento y página."
+      - "Evaluación reproducible de recuperación con pytest."
+    repo_url: "https://github.com/tu-usuario/study-rag"
     date: "2026-05"
     order: 1
 
   - id: "monitor-servicios-cli"
-    title: "PulseCheck — Monitor de Salud de APIs"
-    tagline: "CLI ligera y panel estático para supervisar latencia y disponibilidad de servicios HTTP."
-    description: "Herramienta asíncrona en Python para ejecutar comprobaciones periódicas de endpoints REST, detectar caídas y exportar reportes en JSON y HTML estático."
-    problem: "Necesitaba comprobar la disponibilidad de varios proyectos desplegados en planes gratuitos sin pagar herramientas de monitorización externas."
-    solution: "Cliente asíncrono basado en httpx y asyncio con configuración declarativa en YAML y generación de página de estado sin servidor."
-    featured: true
+    title: "PulseCheck — Monitor CLI de Servicios"
+    tagline: "Placeholder · Utilidad asíncrona en terminal para comprobar latencia y salud de APIs."
+    description: "Herramienta ligera en Python para monitorizar endpoints HTTP de forma concurrente y generar reportes estáticos sin dependencias externas."
+    problem: "Comprobar el estado de servicios personales sin pagar plataformas SaaS de monitorización."
+    solution: "Cliente asíncrono con httpx y asyncio configurado por YAML con exportación automática en GitHub Actions."
+    featured: false
     category: "Sistemas"
     tech_stack:
       - "Python"
       - "asyncio"
       - "httpx"
-      - "PyYAML"
       - "GitHub Actions"
     highlights:
-      - "Comprobación concurrente de decenas de endpoints en menos de 2 segundos."
-      - "Despliegue automático de reporte cada hora mediante GitHub Actions."
-    repo_url: "https://github.com/alexnavarro/pulsecheck"
+      - "Chequeo paralelo de múltiples servicios en segundos."
+      - "Cero coste de infraestructura."
+    repo_url: "https://github.com/tu-usuario/pulsecheck"
     date: "2026-02"
     order: 2
 
-  - id: "clasificador-incidencias-nlp"
-    title: "TicketTriage — Clasificador de Incidencias con NLP"
-    tagline: "Clasificación automática de tickets técnicos por prioridad y departamento."
-    description: "Prototipo de aprendizaje automático supervisado para etiquetar incidencias de soporte técnico usando TF-IDF, modelos lineales y una interfaz web mínima para validar predicciones."
-    problem: "El triaje manual de incidencias provoca retrasos al asignar tickets urgentes al equipo adecuado."
-    solution: "Entrenamiento reproducible con scikit-learn, validación cruzada estratificada y API ligera para inferencia en tiempo real."
-    featured: false
-    category: "IA"
-    tech_stack:
-      - "Python"
-      - "scikit-learn"
-      - "FastAPI"
-      - "Pandas"
-    highlights:
-      - "F1-score de 0.89 sobre conjunto de validación multiclase."
-      - "Latencia media de inferencia inferior a 15 ms por ticket."
-    repo_url: "https://github.com/alexnavarro/ticket-triage"
-    demo_url: "https://ticket-triage.pages.dev"
-    date: "2025-11"
-    order: 3
-
-  - id: "planificador-horarios-web"
-    title: "UniGrid — Planificador de Horarios sin Solapamientos"
-    tagline: "Generador interactivo de combinaciones de asignaturas para matrícula universitaria."
-    description: "Aplicación web ligera que permite seleccionar grupos de laboratorio y teoría, detectar automáticamente conflictos horarios y exportar el calendario en formato iCal."
-    problem: "Cuadrar grupos de prácticas y teoría cada cuatrimestre manualmente suele provocar solapamientos difíciles de detectar."
-    solution: "Algoritmo de backtracking ligero en el cliente con vista de cuadrícula semanal y exportación directa a .ics."
+  - id: "proyecto-web-portfolio"
+    title: "Portfolio SSG Data-Driven"
+    tagline: "Placeholder · Esta misma web estática en Python, FastAPI, Jinja2 y Pydantic."
+    description: "Generador estático personal basado en un único archivo YAML validado con Pydantic v2, tests automatizados y despliegue gratuito continuo."
+    problem: "Mantener un portfolio técnico rápido, estético y actualizable en menos de dos minutos sin CMS pesados."
+    solution: "Arquitectura Python SSG con modo oscuro nativo negro/rojo, validación estricta y CI/CD en GitHub Pages."
     featured: false
     category: "Web"
     tech_stack:
-      - "JavaScript"
-      - "HTML5"
-      - "CSS"
       - "Python"
+      - "FastAPI"
+      - "Jinja2"
+      - "HTML5 / CSS3"
+      - "JavaScript"
     highlights:
-      - "Detección instantánea de solapamientos y generación de combinaciones válidas."
-      - "Exportación compatible con Google Calendar y Apple Calendar."
-    repo_url: "https://github.com/alexnavarro/unigrid"
-    demo_url: "https://unigrid.pages.dev"
-    date: "2025-06"
+      - "Validación estricta de contenido antes de publicar."
+      - "Exportación estática reproducible a dist/ a coste 0 €."
+    repo_url: "https://github.com/tu-usuario/proyecto_portfolio"
+    date: "2026-12"
+    order: 3
+
+  - id: "scripts-automatizacion-dev"
+    title: "DevKit — Scripts y Utilidades de Entorno"
+    tagline: "Placeholder · Colección de herramientas CLI para automatizar flujos diarios en macOS y Linux."
+    description: "Repositorio de pequeños scripts y utilidades para agilizar backups locales, gestión de entornos Python y análisis rápido de logs."
+    problem: "Evitar tareas repetitivas de configuración y diagnóstico en distintos proyectos."
+    solution: "Comandos autocontenidos en Python y Bash con documentación mínima y tests de humo."
+    featured: false
+    category: "Herramientas"
+    tech_stack:
+      - "Python"
+      - "Bash"
+      - "Linux / macOS"
+      - "Git"
+    highlights:
+      - "Ahorro diario en preparación de entornos y diagnóstico."
+    repo_url: "https://github.com/tu-usuario/devkit-cli"
+    date: "2025-10"
     order: 4
 
 skills:
+  - name: "IA, Agentes y Datos"
+    items:
+      - "Orquestación Multi-Agente"
+      - "LLMs Locales"
+      - "RAG / Embeddings"
+      - "Prompt Engineering"
+      - "scikit-learn"
+      - "Pandas"
   - name: "Lenguajes"
     items:
       - "Python"
       - "SQL"
-      - "JavaScript"
+      - "JavaScript / TypeScript"
       - "C / C++"
       - "Bash"
   - name: "Backend y Web"
     items:
       - "FastAPI"
+      - "Pydantic v2"
       - "Jinja2"
-      - "Pydantic"
-      - "HTML5 / CSS3"
       - "APIs REST"
-  - name: "IA y Datos"
+      - "HTML5 / CSS3"
+  - name: "Sistemas y DevOps"
     items:
-      - "scikit-learn"
-      - "Pandas"
-      - "Embeddings / RAG"
-      - "FAISS"
-  - name: "Herramientas y DevOps"
-    items:
-      - "Git & GitHub"
+      - "Git & Git Worktrees"
       - "Docker"
+      - "Linux / macOS"
       - "GitHub Actions"
-      - "Linux"
-      - "pytest"
+      - "uv & pytest"
 
 education:
-  - institution: "Universidad Politécnica"
+  - institution: "Universidad Politécnica (Placeholder)"
     degree: "Grado en Ingeniería Informática"
-    specialty: "Ingeniería del Software e Inteligencia Artificial"
+    specialty: "Inteligencia Artificial e Ingeniería del Software"
     start_year: 2022
     expected_graduation: 2026
-    thesis_title: "Sistema RAG local con citación verificable para documentación académica"
-    thesis_summary: "Diseño, implementación y evaluación de un motor de recuperación semántica centrado en fidelidad de citas y bajo coste computacional."
+    thesis_title: "Orquestación local de agentes de IA y gestión del conocimiento (Placeholder TFG)"
+    thesis_summary: "Diseño y evaluación de una arquitectura modular para coordinar tareas de desarrollo y recuperación de conocimiento de forma privada en local."
     highlights:
-      - "Proyectos destacados en Sistemas Distribuidos, Ingeniería del Software y Aprendizaje Automático."
-      - "Participación en hackathons universitarios de desarrollo rápido."
+      - "Enfoque práctico en Sistemas, Inteligencia Artificial e Ingeniería del Software."
+      - "Desarrollo continuo de proyectos propios fuera del currículo académico."
+
+certifications:
+  - name: "Python & Testing Profesional (Placeholder)"
+    issuer: "Plataforma / Entidad Formadora"
+    status: "Obtenido"
+    date: "2025-11"
+    notes: "Fundamentos avanzados de arquitectura en Python, tipado estático y pytest."
+  - name: "Fundamentos de Docker y Contenedores (Placeholder)"
+    issuer: "Plataforma / Entidad Formadora"
+    status: "Obtenido"
+    date: "2026-02"
+    notes: "Empaquetado reproducible, redes locales y despliegue de servicios."
+  - name: "AWS Certified Cloud Practitioner / Cloud Fundamentals (Placeholder)"
+    issuer: "Amazon Web Services"
+    status: "En curso"
+    date: "Previsto 2026"
+    notes: "Preparando fundamentos de arquitectura cloud, seguridad e infraestructura."
+  - name: "Especialización en Sistemas Agénticos y MLOps (Placeholder)"
+    issuer: "Certificación Objetivo"
+    status: "Pendiente"
+    date: "Objetivo 2026-2027"
+    notes: "Evaluación de agentes, observabilidad de LLMs y despliegue en producción."
 
 # Sección opcional (RF-10): si está vacía no se renderiza en la web.
-# Ejemplo para cuando quieras añadir experiencia:
-# experience:
-#   - id: "practicas-backend"
-#     role: "Desarrollador Backend (Prácticas)"
-#     organization: "Empresa Ejemplo"
-#     location: "Remoto"
-#     start_date: "2026-01"
-#     end_date: null
-#     summary: "Desarrollo de endpoints REST y tests automatizados en Python."
-#     highlights:
-#       - "Creación de tests de integración con pytest."
-#     tech_stack: ["Python", "FastAPI", "PostgreSQL"]
 experience: []

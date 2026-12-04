@@ -1,4 +1,4 @@
-/* Alternador de tema claro / oscuro con persistencia en localStorage */
+/* Alternador de tema (oscuro negro/rojo por defecto, con opción clara) */
 
 function initThemeToggle() {
   const toggleBtn = document.getElementById("theme-toggle");
@@ -7,16 +7,18 @@ function initThemeToggle() {
   const root = document.documentElement;
 
   function syncButton() {
-    const isDark = root.classList.contains("dark");
-    toggleBtn.setAttribute("aria-pressed", String(isDark));
-    toggleBtn.textContent = isDark ? "Claro" : "Oscuro";
+    const isLight = root.classList.contains("light");
+    toggleBtn.setAttribute("aria-pressed", String(!isLight));
+    toggleBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
   }
 
   syncButton();
 
   toggleBtn.addEventListener("click", () => {
-    const isDark = root.classList.toggle("dark");
-    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+    const switchingToLight = !root.classList.contains("light");
+    root.classList.toggle("light", switchingToLight);
+    root.classList.toggle("dark", !switchingToLight);
+    localStorage.setItem("portfolio-theme", switchingToLight ? "light" : "dark");
     syncButton();
   });
 }

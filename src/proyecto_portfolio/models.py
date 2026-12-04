@@ -31,6 +31,51 @@ class ProjectCategory(StrEnum):
     HERRAMIENTAS = "Herramientas"
 
 
+class DemoMediaType(StrEnum):
+    """Tipos de soporte visual admitidos para demos de proyectos."""
+
+    IMAGE = "image"
+    VIDEO = "video"
+    PLACEHOLDER = "placeholder"
+
+
+class CertificationStatus(StrEnum):
+    """Estado de una certificación técnica o académica."""
+
+    OBTENIDO = "Obtenido"
+    EN_CURSO = "En curso"
+    PENDIENTE = "Pendiente"
+
+
+class ProjectDemo(StrictModel):
+    """Elemento visual de demostración (foto, vídeo o placeholder) de un proyecto."""
+
+    title: str = Field(..., min_length=2, max_length=100)
+    caption: str = Field(..., min_length=5, max_length=320)
+    media_type: DemoMediaType = DemoMediaType.PLACEHOLDER
+    src: str | None = Field(default=None, max_length=255)
+    poster: str | None = Field(default=None, max_length=255)
+    tag: str | None = Field(default=None, max_length=40)
+
+    @model_validator(mode="after")
+    def validate_media_src(self) -> ProjectDemo:
+        """Exige ruta o URL cuando el tipo de demo es imagen o vídeo."""
+        if self.media_type in (DemoMediaType.IMAGE, DemoMediaType.VIDEO) and not self.src:
+            raise ValueError("src es obligatorio cuando media_type es 'image' o 'video'")
+        return self
+
+
+class Certification(StrictModel):
+    """Certificación obtenida, en curso o pendiente."""
+
+    name: str = Field(..., min_length=2, max_length=140)
+    issuer: str = Field(..., min_length=2, max_length=100)
+    status: CertificationStatus
+    date: str | None = Field(default=None, max_length=40)
+    credential_url: HttpUrl | None = None
+    notes: str | None = Field(default=None, max_length=240)
+
+
 class SocialLinks(StrictModel):
     """Enlaces públicos del perfil."""
 
@@ -53,6 +98,8 @@ class Profile(StrictModel):
     avatar_path: str | None = Field(default=None, max_length=255)
     cv_url: str | None = Field(default=None, max_length=255)
     og_image: str | None = Field(default=None, max_length=255)
+    focus_areas: list[str] = Field(default_factory=list, max_length=6)
+    ambitions: list[str] = Field(default_factory=list, max_length=6)
     socials: SocialLinks
 
 
@@ -70,9 +117,11 @@ class Project(StrictModel):
     problem: str | None = Field(default=None, max_length=1000)
     solution: str | None = Field(default=None, max_length=1200)
     featured: bool = False
+    is_flagship: bool = False
     category: ProjectCategory
     tech_stack: list[str] = Field(..., min_length=1, max_length=15)
     highlights: list[str] = Field(default_factory=list, max_length=6)
+    demos: list[ProjectDemo] = Field(default_factory=list, max_length=8)
     repo_url: HttpUrl
     demo_url: HttpUrl | None = None
     image: str | None = Field(default=None, max_length=255)
@@ -169,6 +218,7 @@ class PortfolioData(StrictModel):
     projects: list[Project] = Field(..., min_length=1)
     skills: list[SkillCategory] = Field(..., min_length=1)
     education: list[Education] = Field(..., min_length=1)
+    certifications: list[Certification] = Field(default_factory=list)
     experience: list[Experience] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -180,6 +230,9 @@ class PortfolioData(StrictModel):
         experience_ids = [entry.id for entry in self.experience]
         if len(set(experience_ids)) != len(experience_ids):
             raise ValueError("Los IDs de experience deben ser únicos")
+        flagship_count = sum(1 for project in self.projects if project.is_flagship)
+        if flagship_count > 1:
+            raise ValueError("Solo puede existir un proyecto principal (is_flagship=True)")
         return self
 
     @property
@@ -188,18 +241,55 @@ class PortfolioData(StrictModel):
         return len(self.experience) > 0
 
     @property
+    def has_certifications(self) -> bool:
+        """Indica si existen certificaciones configuradas."""
+        return len(self.certifications) > 0
+
+    @property
+    def obtained_certifications(self) -> list[Certification]:
+        """Certificaciones ya obtenidas."""
+        return [
+            cert
+            for cert in self.certifications
+            if cert.status == CertificationStatus.OBTENIDO
+        ]
+
+    @property
+    def pending_certifications(self) -> list[Certification]:
+        """Certificaciones en curso o pendientes."""
+        return [
+            cert
+            for cert in self.certifications
+            if cert.status != CertificationStatus.OBTENIDO
+        ]
+
+    @property
     def sorted_projects(self) -> list[Project]:
-        """Devuelve los proyectos ordenados por order ascendente y featured primero."""
+        """Devuelve los proyectos ordenados por flagship, order ascendente y featured."""
         return sorted(
             self.projects,
-            key=lambda p: (p.order, not p.featured, p.title.lower()),
+            key=lambda p: (not p.is_flagship, p.order, not p.featured, p.title.lower()),
         )
 
     @property
-    def available_categories(self) -> list[str]:
-        """Categorías únicas presentes en los proyectos preservando el orden."""
-        seen: list[str] = []
+    def flagship_project(self) -> Project | None:
+        """Devuelve el proyecto escaparate principal si está definido."""
         for project in self.sorted_projects:
+            if project.is_flagship:
+                return project
+        return None
+
+    @property
+    def secondary_projects(self) -> list[Project]:
+        """Devuelve los proyectos menores / secundarios debajo del escaparate."""
+        return [project for project in self.sorted_projects if not project.is_flagship]
+
+    @property
+    def available_categories(self) -> list[str]:
+        """Categorías únicas presentes en los proyectos secundarios (o todos si no hay escaparate)."""
+        source = self.secondary_projects if self.flagship_project else self.sorted_projects
+        seen: list[str] = []
+        for project in source:
             cat = project.category.value
             if cat not in seen:
                 seen.append(cat)

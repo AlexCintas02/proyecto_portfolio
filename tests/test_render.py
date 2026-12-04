@@ -7,24 +7,36 @@ from proyecto_portfolio.loader import load_portfolio
 from proyecto_portfolio.models import Experience
 
 
-def test_index_renders_navbar_hero_projects_and_about() -> None:
-    """Verifica HTTP 200, navbar, hero, orden Project-First y enlaces clave."""
+def test_index_renders_about_first_ailicia_showcase_and_dark_theme() -> None:
+    """Verifica HTTP 200, tema oscuro nativo, Sobre mí primero, AI-licia y resto de bloques."""
     client = TestClient(create_app())
     response = client.get("/")
 
     assert response.status_code == 200
     html = response.text
 
-    # Navegación y Hero
+    # Tema oscuro nativo y navegación
+    assert '<meta name="color-scheme" content="dark">' in html
     assert 'aria-label="Navegación principal"' in html
     assert 'id="inicio"' in html
-    assert 'href="#proyectos"' in html
     assert 'href="#sobre-mi"' in html
+    assert 'href="#proyectos"' in html
 
-    # Prioridad Project-First: proyectos antes que sobre-mi
-    pos_projects = html.index('id="proyectos"')
+    # Orden: primer apartado Sobre mí -> Escaparate AI-licia -> Proyectos menores -> Trayectoria
     pos_about = html.index('id="sobre-mi"')
-    assert pos_projects < pos_about
+    pos_ailicia = html.index('id="ai-licia"')
+    pos_minor_grid = html.index('id="projects-grid"')
+    pos_stack = html.index('id="stack"')
+    pos_profile = html.index('id="trayectoria"')
+    assert pos_about < pos_ailicia < pos_minor_grid < pos_stack < pos_profile
+
+    # Contenido escaparate AI-licia, demos, ambiciones y certificaciones
+    assert "AI-licia" in html
+    assert "demo-tabs" in html
+    assert 'id="ambiciones"' in html
+    assert 'id="certificaciones"' in html
+    assert "Obtenidas" in html
+    assert "En curso y pendientes" in html
 
     # Metadatos OpenGraph y datos de modal
     assert 'property="og:title"' in html

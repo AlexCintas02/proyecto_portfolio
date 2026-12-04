@@ -4,12 +4,16 @@ import pytest
 from pydantic import ValidationError
 
 from proyecto_portfolio.models import (
+    Certification,
+    CertificationStatus,
+    DemoMediaType,
     Education,
     Experience,
     PortfolioData,
     Profile,
     Project,
     ProjectCategory,
+    ProjectDemo,
     SkillCategory,
     SocialLinks,
 )
@@ -155,3 +159,65 @@ def test_portfolio_properties_and_skill_validation() -> None:
 
     with pytest.raises(ValidationError):
         SkillCategory(name="Vacío", items=["   "])
+
+
+def test_project_demo_validation_and_flagship_rules() -> None:
+    placeholder_demo = ProjectDemo(
+        title="Demo Agentes",
+        caption="Vista de orquestación multi-agente local.",
+        media_type=DemoMediaType.PLACEHOLDER,
+    )
+    assert placeholder_demo.src is None
+
+    with pytest.raises(ValidationError):
+        ProjectDemo(
+            title="Demo Vídeo Sin Ruta",
+            caption="Debe fallar porque falta src para vídeo.",
+            media_type=DemoMediaType.VIDEO,
+        )
+
+    valid_video_demo = ProjectDemo(
+        title="Demo Vídeo",
+        caption="Grabación real del flujo de agentes.",
+        media_type=DemoMediaType.VIDEO,
+        src="static/assets/demo.mp4",
+    )
+    assert valid_video_demo.src == "static/assets/demo.mp4"
+
+    # Solo se permite un proyecto escaparate principal
+    data_two_flagships = _valid_portfolio_dict(
+        projects=[
+            _valid_project(id="flagship-1", is_flagship=True),
+            _valid_project(id="flagship-2", is_flagship=True),
+        ]
+    )
+    with pytest.raises(ValidationError):
+        PortfolioData.model_validate(data_two_flagships)
+
+
+def test_certifications_partition_obtained_and_pending() -> None:
+    certs = [
+        Certification(
+            name="Python Testing",
+            issuer="Academia",
+            status=CertificationStatus.OBTENIDO,
+            date="2025-11",
+        ),
+        Certification(
+            name="AWS Cloud",
+            issuer="AWS",
+            status=CertificationStatus.EN_CURSO,
+        ),
+        Certification(
+            name="MLOps",
+            issuer="Objetivo",
+            status=CertificationStatus.PENDIENTE,
+        ),
+    ]
+    data = _valid_portfolio_dict(
+        certifications=[cert.model_dump(mode="json") for cert in certs]
+    )
+    portfolio = PortfolioData.model_validate(data)
+    assert portfolio.has_certifications is True
+    assert len(portfolio.obtained_certifications) == 1
+    assert len(portfolio.pending_certifications) == 2

@@ -1,0 +1,63 @@
+<dialog id="project-modal" class="modal" aria-labelledby="modal-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div>
+        <span id="modal-category" class="tag tag-accent"></span>
+        <span id="modal-date" class="muted"></span>
+        <h3 id="modal-title" class="modal-title"></h3>
+      </div>
+      <button
+        type="button"
+        id="modal-close"
+        class="btn btn-ghost btn-sm"
+        aria-label="Cerrar detalle del proyecto"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <p id="modal-description" class="modal-description"></p>
+
+    <div id="modal-problem-block" class="modal-block" hidden>
+      <h4>Problema</h4>
+      <p id="modal-problem"></p>
+    </div>
+
+    <div id="modal-solution-block" class="modal-block" hidden>
+      <h4>Arquitectura y solución</h4>
+      <p id="modal-solution"></p>
+    </div>
+
+    <div id="modal-highlights-block" class="modal-block" hidden>
+      <h4>Logros destacados</h4>
+      <ul id="modal-highlights" class="bullet-list"></ul>
+    </div>
+
+    <div class="modal-block">
+      <h4>Stack técnico</h4>
+      <ul id="modal-tech" class="tag-list"></ul>
+    </div>
+
+    <div class="modal-actions">
+      <a
+        id="modal-repo"
+        href="#"
+        class="btn btn-primary btn-sm"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ver repositorio
+      </a>
+      <a
+        id="modal-demo"
+        href="#"
+        class="btn btn-secondary btn-sm"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        Ver demo
+      </a>
+    </div>
+  </div>
+</dialog>

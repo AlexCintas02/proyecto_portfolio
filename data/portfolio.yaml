@@ -1,0 +1,164 @@
+# Fuente única de verdad del portfolio.
+# Edita este archivo para actualizar tus datos, proyectos o formación.
+
+site:
+  title: "Alex Navarro — Portfolio de Ingeniería Informática"
+  description: "Portfolio de proyectos técnicos de estudiante de último año de Ingeniería Informática: IA, desarrollo web y sistemas."
+  lang: "es"
+  base_url: "https://alexnavarro.github.io/proyecto_portfolio"
+
+profile:
+  name: "Alex Navarro"
+  headline: "Estudiante de último año de Ingeniería Informática"
+  subheadline: "Construyo aplicaciones web rápidas, herramientas con IA aplicada y sistemas bien probados."
+  bio: "Estudiante de 4.º curso de Ingeniería Informática enfocado en ingeniería de software, inteligencia artificial aplicada y arquitectura backend en Python. Me gusta convertir problemas reales en proyectos funcionales, medibles y fáciles de mantener."
+  location: "Madrid, España"
+  availability: "Disponible para prácticas / rol Junior"
+  email: "alex.navarro@ejemplo.com"
+  cv_url: null
+  og_image: null
+  socials:
+    github: "https://github.com/alexnavarro"
+    linkedin: "https://www.linkedin.com/in/alexnavarro"
+
+projects:
+  - id: "asistente-estudio-rag"
+    title: "StudyRAG — Asistente de Apuntes Universitarios"
+    tagline: "Buscador semántico y resumen de PDFs académicos con citas verificables."
+    description: "Aplicación de recuperación aumentada por generación (RAG) diseñada para indexar apuntes y artículos en PDF, responder preguntas en lenguaje natural y enlazar exactamente la página de origen."
+    problem: "Revisar cientos de páginas de diapositivas y PDFs antes de exámenes hacía lento localizar definiciones y demostraciones exactas."
+    solution: "Pipeline en Python que trocea PDFs por secciones, genera embeddings locales, indexa en SQLite/FAISS y expone una API FastAPI con citas por número de página."
+    featured: true
+    category: "TFG"
+    tech_stack:
+      - "Python"
+      - "FastAPI"
+      - "FAISS"
+      - "Pydantic"
+      - "Docker"
+    highlights:
+      - "Reducción del tiempo de consulta de apuntes con respuestas citadas por página."
+      - "Evaluación automatizada de precisión de recuperación con pytest."
+    repo_url: "https://github.com/alexnavarro/study-rag"
+    demo_url: "https://study-rag.pages.dev"
+    date: "2026-05"
+    order: 1
+
+  - id: "monitor-servicios-cli"
+    title: "PulseCheck — Monitor de Salud de APIs"
+    tagline: "CLI ligera y panel estático para supervisar latencia y disponibilidad de servicios HTTP."
+    description: "Herramienta asíncrona en Python para ejecutar comprobaciones periódicas de endpoints REST, detectar caídas y exportar reportes en JSON y HTML estático."
+    problem: "Necesitaba comprobar la disponibilidad de varios proyectos desplegados en planes gratuitos sin pagar herramientas de monitorización externas."
+    solution: "Cliente asíncrono basado en httpx y asyncio con configuración declarativa en YAML y generación de página de estado sin servidor."
+    featured: true
+    category: "Sistemas"
+    tech_stack:
+      - "Python"
+      - "asyncio"
+      - "httpx"
+      - "PyYAML"
+      - "GitHub Actions"
+    highlights:
+      - "Comprobación concurrente de decenas de endpoints en menos de 2 segundos."
+      - "Despliegue automático de reporte cada hora mediante GitHub Actions."
+    repo_url: "https://github.com/alexnavarro/pulsecheck"
+    date: "2026-02"
+    order: 2
+
+  - id: "clasificador-incidencias-nlp"
+    title: "TicketTriage — Clasificador de Incidencias con NLP"
+    tagline: "Clasificación automática de tickets técnicos por prioridad y departamento."
+    description: "Prototipo de aprendizaje automático supervisado para etiquetar incidencias de soporte técnico usando TF-IDF, modelos lineales y una interfaz web mínima para validar predicciones."
+    problem: "El triaje manual de incidencias provoca retrasos al asignar tickets urgentes al equipo adecuado."
+    solution: "Entrenamiento reproducible con scikit-learn, validación cruzada estratificada y API ligera para inferencia en tiempo real."
+    featured: false
+    category: "IA"
+    tech_stack:
+      - "Python"
+      - "scikit-learn"
+      - "FastAPI"
+      - "Pandas"
+    highlights:
+      - "F1-score de 0.89 sobre conjunto de validación multiclase."
+      - "Latencia media de inferencia inferior a 15 ms por ticket."
+    repo_url: "https://github.com/alexnavarro/ticket-triage"
+    demo_url: "https://ticket-triage.pages.dev"
+    date: "2025-11"
+    order: 3
+
+  - id: "planificador-horarios-web"
+    title: "UniGrid — Planificador de Horarios sin Solapamientos"
+    tagline: "Generador interactivo de combinaciones de asignaturas para matrícula universitaria."
+    description: "Aplicación web ligera que permite seleccionar grupos de laboratorio y teoría, detectar automáticamente conflictos horarios y exportar el calendario en formato iCal."
+    problem: "Cuadrar grupos de prácticas y teoría cada cuatrimestre manualmente suele provocar solapamientos difíciles de detectar."
+    solution: "Algoritmo de backtracking ligero en el cliente con vista de cuadrícula semanal y exportación directa a .ics."
+    featured: false
+    category: "Web"
+    tech_stack:
+      - "JavaScript"
+      - "HTML5"
+      - "CSS"
+      - "Python"
+    highlights:
+      - "Detección instantánea de solapamientos y generación de combinaciones válidas."
+      - "Exportación compatible con Google Calendar y Apple Calendar."
+    repo_url: "https://github.com/alexnavarro/unigrid"
+    demo_url: "https://unigrid.pages.dev"
+    date: "2025-06"
+    order: 4
+
+skills:
+  - name: "Lenguajes"
+    items:
+      - "Python"
+      - "SQL"
+      - "JavaScript"
+      - "C / C++"
+      - "Bash"
+  - name: "Backend y Web"
+    items:
+      - "FastAPI"
+      - "Jinja2"
+      - "Pydantic"
+      - "HTML5 / CSS3"
+      - "APIs REST"
+  - name: "IA y Datos"
+    items:
+      - "scikit-learn"
+      - "Pandas"
+      - "Embeddings / RAG"
+      - "FAISS"
+  - name: "Herramientas y DevOps"
+    items:
+      - "Git & GitHub"
+      - "Docker"
+      - "GitHub Actions"
+      - "Linux"
+      - "pytest"
+
+education:
+  - institution: "Universidad Politécnica"
+    degree: "Grado en Ingeniería Informática"
+    specialty: "Ingeniería del Software e Inteligencia Artificial"
+    start_year: 2022
+    expected_graduation: 2026
+    thesis_title: "Sistema RAG local con citación verificable para documentación académica"
+    thesis_summary: "Diseño, implementación y evaluación de un motor de recuperación semántica centrado en fidelidad de citas y bajo coste computacional."
+    highlights:
+      - "Proyectos destacados en Sistemas Distribuidos, Ingeniería del Software y Aprendizaje Automático."
+      - "Participación en hackathons universitarios de desarrollo rápido."
+
+# Sección opcional (RF-10): si está vacía no se renderiza en la web.
+# Ejemplo para cuando quieras añadir experiencia:
+# experience:
+#   - id: "practicas-backend"
+#     role: "Desarrollador Backend (Prácticas)"
+#     organization: "Empresa Ejemplo"
+#     location: "Remoto"
+#     start_date: "2026-01"
+#     end_date: null
+#     summary: "Desarrollo de endpoints REST y tests automatizados en Python."
+#     highlights:
+#       - "Creación de tests de integración con pytest."
+#     tech_stack: ["Python", "FastAPI", "PostgreSQL"]
+experience: []

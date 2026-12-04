@@ -1,0 +1,84 @@
+<section id="proyectos" class="section" data-animate>
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Proyectos</h2>
+      <p class="section-subtitle">
+        Selección de proyectos técnicos de Ingeniería Informática, IA, sistemas y desarrollo web.
+      </p>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
+      <button
+        type="button"
+        class="filter-btn is-active"
+        data-filter="all"
+        aria-pressed="true"
+      >
+        Todos
+      </button>
+      {% for category in categories %}
+      <button
+        type="button"
+        class="filter-btn"
+        data-filter="{{ category }}"
+        aria-pressed="false"
+      >
+        {{ category }}
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      {% for project in projects %}
+      <article
+        class="card project-card{% if project.featured %} project-card--featured{% endif %}"
+        data-category="{{ project.category.value }}"
+        data-project-id="{{ project.id }}"
+      >
+        <div class="card-top">
+          <span class="tag tag-accent">{{ project.category.value }}</span>
+          <span class="muted">{{ project.date }}</span>
+        </div>
+
+        <h3 class="card-title">{{ project.title }}</h3>
+        <p class="card-tagline">{{ project.tagline }}</p>
+        <p class="card-desc">{{ project.description }}</p>
+
+        <ul class="tag-list" aria-label="Tecnologías usadas">
+          {% for tech in project.tech_stack %}
+          <li class="tag">{{ tech }}</li>
+          {% endfor %}
+        </ul>
+
+        <div class="card-actions">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm js-open-project"
+            data-project-id="{{ project.id }}"
+          >
+            Ver detalles
+          </button>
+          <a
+            href="{{ project.repo_url }}"
+            class="btn btn-ghost btn-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Código (GitHub)
+          </a>
+          {% if project.demo_url %}
+          <a
+            href="{{ project.demo_url }}"
+            class="btn btn-ghost btn-sm"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Demo
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

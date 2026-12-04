@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if only_section == "proyectos" %}
+    {% include "partials/projects.html" %}
+    {% include "partials/project_modal.html" %}
+  {% elif only_section == "sobre-mi" %}
+    {% include "partials/about.html" %}
+    {% include "partials/skills.html" %}
+  {% else %}
+    {% include "partials/hero.html" %}
+    {% include "partials/projects.html" %}
+    {% include "partials/project_modal.html" %}
+    {% include "partials/skills.html" %}
+    {% include "partials/about.html" %}
+    {% include "partials/contact.html" %}
+  {% endif %}
+{% endblock %}

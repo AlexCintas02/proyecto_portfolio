@@ -1,0 +1,54 @@
+<section id="contacto" class="section" data-animate>
+  <div class="container">
+    <div class="card contact-card">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">
+        Si vienes desde mi CV o quieres hablar sobre prácticas, proyectos o roles junior, escríbeme directamente.
+      </p>
+
+      <div class="contact-actions">
+        <a href="mailto:{{ profile.email }}" class="btn btn-primary">
+          {{ profile.email }}
+        </a>
+        <button
+          type="button"
+          id="copy-email-btn"
+          class="btn btn-secondary"
+          data-email="{{ profile.email }}"
+        >
+          Copiar email
+        </button>
+        <a
+          href="{{ profile.socials.github }}"
+          class="btn btn-ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        {% if profile.socials.linkedin %}
+        <a
+          href="{{ profile.socials.linkedin }}"
+          class="btn btn-ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
+        {% endif %}
+        {% if profile.cv_url %}
+        <a
+          href="{{ profile.cv_url }}"
+          class="btn btn-ghost"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Descargar CV
+        </a>
+        {% endif %}
+      </div>
+
+      <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>

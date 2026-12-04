@@ -1,0 +1,78 @@
+<section id="sobre-mi" class="section" data-animate>
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Sobre mí</h2>
+      <p class="about-bio">{{ profile.bio }}</p>
+    </div>
+
+    <div class="about-block">
+      <h3 class="subsection-title">Formación académica</h3>
+      <div class="stack-list">
+        {% for edu in education %}
+        <article class="card">
+          <div class="card-top">
+            <strong>{{ edu.degree }}</strong>
+            <span class="muted">{{ edu.start_year }} – {{ edu.expected_graduation }}</span>
+          </div>
+          <p class="muted">
+            {{ edu.institution }}{% if edu.specialty %} · {{ edu.specialty }}{% endif %}
+          </p>
+
+          {% if edu.thesis_title %}
+          <div class="thesis-box">
+            <strong>TFG:</strong> {{ edu.thesis_title }}
+            {% if edu.thesis_summary %}
+            <p class="muted">{{ edu.thesis_summary }}</p>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if edu.highlights %}
+          <ul class="bullet-list">
+            {% for item in edu.highlights %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if has_experience %}
+    <div class="about-block" id="experiencia">
+      <h3 class="subsection-title">Experiencia</h3>
+      <div class="stack-list">
+        {% for exp in experience %}
+        <article class="card">
+          <div class="card-top">
+            <strong>{{ exp.role }} — {{ exp.organization }}</strong>
+            <span class="muted">
+              {{ exp.start_date }} – {{ exp.end_date if exp.end_date else "Actualidad" }}
+            </span>
+          </div>
+          {% if exp.location %}
+          <p class="muted">{{ exp.location }}</p>
+          {% endif %}
+          <p>{{ exp.summary }}</p>
+          {% if exp.highlights %}
+          <ul class="bullet-list">
+            {% for item in exp.highlights %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if exp.tech_stack %}
+          <ul class="tag-list">
+            {% for tech in exp.tech_stack %}
+            <li class="tag">{{ tech }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

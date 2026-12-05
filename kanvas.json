@@ -68,6 +68,26 @@
       "at": "2026-12-04T17:55:58Z",
       "by": "human",
       "desc": "El siguiente paso viendo ya que me hago a la idea de como funciona, viendo que me gusta la combinación de colores y demas, seria implementar algo mas de fluidez a la web. basándonos en modelos de web como las de apple o samsung, la idea es que haya mas dinamismo, que los diferentes apartados se muevan según el usuario haga scroll y en general que no sea tan estático, todo manteniendo la estructura actual o haciendo cambios mínimos. También tengo que poder ver la preview ejecutando uv run serve desde la consola con estos cambios, puedes lucirte y ponerlo a tu gusto como consideres"
+    },
+    {
+      "id": "DEV-03",
+      "title": "Desarrollo de animaciones",
+      "state": "done",
+      "group": "DEV",
+      "deps": ["DEV-02"],
+      "at": "2026-12-04T18:09:54Z",
+      "by": "human",
+      "desc": "La web esta cogiendo un tono mas profesional pero aun queda un poco sosa, me gustaría que tuviera alguna otra animación que no solo sea las cosas saliendo desde abajo, que algún tablero se de la vuelta al pulsar para tener mas información o que se dividan mas al pulsar, no se, ponte creativo pero hazla mas animada y con mas detalles, también me gustaría cambiar el fondo para que no sea negro plano, podríamos poner un patrón de binario o de panal de abejas, algo que le de algo de textura. Mantengo, ponte creativo y toma inspiración de lo que mas te guste a ti"
+    },
+    {
+      "id": "DEV-04",
+      "title": "Depuracion",
+      "state": "done",
+      "group": "DEV",
+      "deps": ["DEV-03"],
+      "at": "2026-12-04T18:20:44Z",
+      "by": "human",
+      "desc": "Analiza el proyecto, tal y como esta ahora mismo con todos sus archivos, necesito que lo depures y refactorices al máximo, borra los archivos que no sirvan como los docs, bitácora etc, borra las lineas de código que no aporten, tecnologías que no se usen en la versión final o elementos sobrantes como los test. Quiero que quede con lo justo para que mantenga la estructura, contenido, animaciones etc que tiene ahora mismo. Todo lo demas que sobre o no aporte quítalo, tras esto crea un archivo .md muy breve que me explique como añadir videos, fotos o cualquier otro contenido soportado y como desplegar la web con GitHub cuando este completa"
     }
   ]
 }

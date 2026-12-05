@@ -1,5 +1,5 @@
 <div id="inicio" aria-hidden="true"></div>
-<section id="sobre-mi" class="section hero" data-animate>
+<section id="sobre-mi" class="section hero">
   <div class="container hero-grid">
     <div class="hero-inner">
       <p class="badge">
@@ -17,11 +17,16 @@
       <p class="hero-meta">Ubicación: {{ profile.location }}</p>
 
       <div class="hero-actions">
-        <a href="{{ home_prefix }}#proyectos" class="btn btn-primary">
+        <a href="#proyectos" class="btn btn-primary">
           {% if flagship_project %}Explorar AI-licia{% else %}Ver proyectos{% endif %}
         </a>
         {% if profile.cv_url %}
-        <a href="{{ profile.cv_url }}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+        <a
+          href="{{ profile.cv_url if profile.cv_url.startswith('http') else static_prefix ~ '/' ~ profile.cv_url.removeprefix('static/').lstrip('/') }}"
+          class="btn btn-secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           Descargar CV
         </a>
         {% endif %}
@@ -33,51 +38,97 @@
         >
           GitHub
         </a>
-        <a href="{{ home_prefix }}#contacto" class="btn btn-ghost">Contacto</a>
+        <a href="#contacto" class="btn btn-ghost">Contacto</a>
       </div>
     </div>
 
-    <aside class="hero-panel" aria-label="Resumen rápido del perfil">
-      <h2 class="panel-heading">Enfoque actual</h2>
-      {% if profile.focus_areas %}
-      <ul class="focus-list">
-        {% for area in profile.focus_areas %}
-        <li>{{ area }}</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
+    <aside class="hero-panel flip-card" id="hero-flip-card" aria-label="Resumen rápido del perfil">
+      <div class="flip-card-inner">
+        <div class="flip-face flip-face--front hero-panel-face">
+          <div class="card-top">
+            <h2 class="panel-heading">Enfoque actual</h2>
+            <button
+              type="button"
+              class="flip-trigger js-flip-trigger"
+              aria-expanded="false"
+              aria-label="Girar tarjeta para ver ficha técnica rápida"
+            >
+              <span>Ficha rápida</span>
+              <span class="flip-trigger-icon" aria-hidden="true">↻</span>
+            </button>
+          </div>
 
-      <div class="quick-stats">
-        <div class="stat-chip">
-          <span class="stat-value">
-            {% if flagship_project %}AI-licia{% else %}{{ projects | length }}{% endif %}
-          </span>
-          <span class="stat-label">Proyecto escaparate</span>
+          {% if profile.focus_areas %}
+          <ul class="focus-list">
+            {% for area in profile.focus_areas %}
+            <li>{{ area }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          <div class="quick-stats">
+            <div class="stat-chip">
+              <span class="stat-value">
+                {% if flagship_project %}AI-licia{% else %}{{ projects | length }}{% endif %}
+              </span>
+              <span class="stat-label">Proyecto escaparate</span>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-value">{{ projects | length }} proyectos</span>
+              <span class="stat-label">IA, gestión y sistemas</span>
+            </div>
+            {% if has_certifications %}
+            <div class="stat-chip">
+              <span class="stat-value">{{ obtained_certifications | length }} obt. / {{ pending_certifications | length }} pend.</span>
+              <span class="stat-label">Certificaciones</span>
+            </div>
+            {% endif %}
+            <div class="stat-chip">
+              <span class="stat-value">Local-First</span>
+              <span class="stat-label">IA privada y agentes</span>
+            </div>
+          </div>
         </div>
-        <div class="stat-chip">
-          <span class="stat-value">{{ projects | length }} proyectos</span>
-          <span class="stat-label">IA, gestión y sistemas</span>
-        </div>
-        {% if has_certifications %}
-        <div class="stat-chip">
-          <span class="stat-value">{{ obtained_certifications | length }} obt. / {{ pending_certifications | length }} pend.</span>
-          <span class="stat-label">Certificaciones</span>
-        </div>
-        {% endif %}
-        <div class="stat-chip">
-          <span class="stat-value">Local-First</span>
-          <span class="stat-label">IA privada y agentes</span>
+
+        <div class="flip-face flip-face--back hero-panel-face hero-panel-back" aria-hidden="true">
+          <div class="card-top">
+            <span class="panel-heading">// Terminal · Perfil</span>
+            <button
+              type="button"
+              class="flip-trigger js-flip-trigger"
+              aria-expanded="true"
+              aria-label="Volver al enfoque actual"
+            >
+              <span>Volver</span>
+              <span class="flip-trigger-icon" aria-hidden="true">↺</span>
+            </button>
+          </div>
+
+          <div class="terminal-readout">
+            <p class="terminal-line"><span class="terminal-prompt">$</span> whoami --summary</p>
+            <p class="terminal-out"><strong>{{ profile.name }}</strong> · {{ profile.location }}</p>
+            <p class="terminal-line"><span class="terminal-prompt">$</span> status --open-to</p>
+            <p class="terminal-out">{{ profile.availability }}</p>
+            <p class="terminal-line"><span class="terminal-prompt">$</span> stack --core</p>
+            <p class="terminal-out">
+              {% for group in skills[:2] %}{{ group.items[:3] | join(" · ") }}{% if not loop.last %} · {% endif %}{% endfor %}
+            </p>
+          </div>
+
+          <div class="hero-back-links">
+            <a href="#ai-licia" class="btn btn-primary btn-sm">Ir a AI-licia</a>
+            <a href="#stack" class="btn btn-secondary btn-sm">Ver Stack</a>
+            <a href="#certificaciones" class="btn btn-ghost btn-sm">Certificados</a>
+          </div>
         </div>
       </div>
     </aside>
   </div>
 
-  {% if not only_section %}
   <div class="container hero-scroll-wrap">
-    <a href="{{ home_prefix }}#proyectos" class="scroll-cue" id="scroll-cue" aria-label="Deslizar hacia proyectos">
+    <a href="#proyectos" class="scroll-cue" id="scroll-cue" aria-label="Deslizar hacia proyectos">
       <span class="scroll-cue-mouse" aria-hidden="true"><span class="scroll-cue-wheel"></span></span>
       <span class="scroll-cue-text">Desliza para explorar</span>
     </a>
   </div>
-  {% endif %}
 </section>

@@ -1,4 +1,4 @@
-<section id="proyectos" class="section" data-animate>
+<section id="proyectos" class="section">
   <div class="container">
     {% if flagship_project %}
     <div id="ai-licia" class="section-header">
@@ -104,9 +104,10 @@
               </video>
               {% else %}
               <div class="demo-placeholder">
+                <span class="demo-scanline" aria-hidden="true"></span>
                 <div class="demo-placeholder-bar">
                   <span class="demo-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>ai-licia://demo/{{ loop.index }}</span>
+                  <span>ai-licia://demo/{{ loop.index }}<span class="cursor-blink" aria-hidden="true">_</span></span>
                 </div>
                 <div class="demo-placeholder-body">
                   <span class="demo-placeholder-badge">Demo Visual · Foto / Vídeo</span>
@@ -165,51 +166,126 @@
     <div class="projects-grid" id="projects-grid">
       {% for project in grid_projects %}
       <article
-        class="card project-card{% if project.featured %} project-card--featured{% endif %}"
+        class="project-card flip-card{% if project.featured %} project-card--featured{% endif %}"
         data-category="{{ project.category.value }}"
         data-project-id="{{ project.id }}"
       >
-        <div class="card-top">
-          <span class="tag tag-accent">{{ project.category.value }}</span>
-          <span class="muted">{{ project.date }}</span>
-        </div>
+        <div class="flip-card-inner">
+          <div class="card flip-face flip-face--front">
+            <div class="card-top">
+              <div class="card-top-meta">
+                <span class="tag tag-accent">{{ project.category.value }}</span>
+                <span class="muted">{{ project.date }}</span>
+              </div>
+              <button
+                type="button"
+                class="flip-trigger js-flip-trigger"
+                aria-expanded="false"
+                aria-label="Girar ficha de {{ project.title }} para ver problema y solución"
+              >
+                <span>Girar</span>
+                <span class="flip-trigger-icon" aria-hidden="true">↻</span>
+              </button>
+            </div>
 
-        <h3 class="card-title">{{ project.title }}</h3>
-        <p class="card-tagline">{{ project.tagline }}</p>
-        <p class="card-desc">{{ project.description }}</p>
+            <h3 class="card-title">{{ project.title }}</h3>
+            <p class="card-tagline">{{ project.tagline }}</p>
+            <p class="card-desc">{{ project.description }}</p>
 
-        <ul class="tag-list" aria-label="Tecnologías usadas">
-          {% for tech in project.tech_stack %}
-          <li class="tag">{{ tech }}</li>
-          {% endfor %}
-        </ul>
+            <ul class="tag-list" aria-label="Tecnologías usadas">
+              {% for tech in project.tech_stack %}
+              <li class="tag">{{ tech }}</li>
+              {% endfor %}
+            </ul>
 
-        <div class="card-actions">
-          <button
-            type="button"
-            class="btn btn-secondary btn-sm js-open-project"
-            data-project-id="{{ project.id }}"
-          >
-            Ver detalles
-          </button>
-          <a
-            href="{{ project.repo_url }}"
-            class="btn btn-ghost btn-sm"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Código (GitHub)
-          </a>
-          {% if project.demo_url %}
-          <a
-            href="{{ project.demo_url }}"
-            class="btn btn-ghost btn-sm"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Demo
-          </a>
-          {% endif %}
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm js-open-project"
+                data-project-id="{{ project.id }}"
+              >
+                Ver detalles
+              </button>
+              <a
+                href="{{ project.repo_url }}"
+                class="btn btn-ghost btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Código (GitHub)
+              </a>
+              {% if project.demo_url %}
+              <a
+                href="{{ project.demo_url }}"
+                class="btn btn-ghost btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Demo
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="card flip-face flip-face--back project-card-back" aria-hidden="true">
+            <div class="card-top">
+              <span class="section-kicker card-back-kicker">// Ficha Técnica</span>
+              <button
+                type="button"
+                class="flip-trigger js-flip-trigger"
+                aria-expanded="true"
+                aria-label="Volver al frontal de {{ project.title }}"
+              >
+                <span>Volver</span>
+                <span class="flip-trigger-icon" aria-hidden="true">↺</span>
+              </button>
+            </div>
+
+            <h3 class="card-title">{{ project.title }}</h3>
+
+            {% if project.problem %}
+            <div class="card-back-block">
+              <span class="card-back-label">Reto</span>
+              <p class="card-desc">{{ project.problem }}</p>
+            </div>
+            {% endif %}
+
+            {% if project.solution %}
+            <div class="card-back-block">
+              <span class="card-back-label">Solución</span>
+              <p class="card-desc">{{ project.solution }}</p>
+            </div>
+            {% endif %}
+
+            {% if project.highlights %}
+            <div class="card-back-block">
+              <span class="card-back-label">Clave</span>
+              <ul class="bullet-list card-back-list">
+                {% for item in project.highlights[:2] %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% endif %}
+
+            <div class="card-actions card-back-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm js-open-project"
+                data-project-id="{{ project.id }}"
+              >
+                Abrir vista completa
+              </button>
+              <a
+                href="{{ project.repo_url }}"
+                class="btn btn-ghost btn-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
         </div>
       </article>
       {% endfor %}

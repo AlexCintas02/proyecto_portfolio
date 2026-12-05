@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="container nav-container">
-    <a href="{{ home_prefix }}#inicio" class="brand">
+    <a href="#inicio" class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
       <span>{{ profile.name }}</span>
     </a>
@@ -24,44 +24,19 @@
     <nav id="primary-nav" class="primary-nav" aria-label="Navegación principal">
       <ul class="nav-list">
         <li>
-          <a
-            href="{{ home_prefix }}#sobre-mi"
-            class="nav-link{% if active_section in ['inicio', 'sobre-mi'] %} is-active{% endif %}"
-            data-section="sobre-mi"
-            {% if active_section in ['inicio', 'sobre-mi'] %}aria-current="page"{% endif %}
-          >Sobre mí</a>
+          <a href="#sobre-mi" class="nav-link is-active" data-section="sobre-mi" aria-current="page">Sobre mí</a>
         </li>
         <li>
-          <a
-            href="{{ home_prefix }}#proyectos"
-            class="nav-link{% if active_section == 'proyectos' %} is-active{% endif %}"
-            data-section="proyectos"
-            {% if active_section == 'proyectos' %}aria-current="page"{% endif %}
-          >AI-licia y Proyectos</a>
+          <a href="#proyectos" class="nav-link" data-section="proyectos">AI-licia y Proyectos</a>
         </li>
         <li>
-          <a
-            href="{{ home_prefix }}#stack"
-            class="nav-link{% if active_section == 'stack' %} is-active{% endif %}"
-            data-section="stack"
-            {% if active_section == 'stack' %}aria-current="page"{% endif %}
-          >Stack</a>
+          <a href="#stack" class="nav-link" data-section="stack">Stack</a>
         </li>
         <li>
-          <a
-            href="{{ home_prefix }}#trayectoria"
-            class="nav-link{% if active_section == 'trayectoria' %} is-active{% endif %}"
-            data-section="trayectoria"
-            {% if active_section == 'trayectoria' %}aria-current="page"{% endif %}
-          >Perfil y Certificados</a>
+          <a href="#trayectoria" class="nav-link" data-section="trayectoria">Perfil y Certificados</a>
         </li>
         <li>
-          <a
-            href="{{ home_prefix }}#contacto"
-            class="nav-link{% if active_section == 'contacto' %} is-active{% endif %}"
-            data-section="contacto"
-            {% if active_section == 'contacto' %}aria-current="page"{% endif %}
-          >Contacto</a>
+          <a href="#contacto" class="nav-link" data-section="contacto">Contacto</a>
         </li>
       </ul>
 

@@ -1,4 +1,4 @@
-<section id="contacto" class="section" data-animate>
+<section id="contacto" class="section">
   <div class="container">
     <div class="card contact-card">
       <p class="section-kicker">// 05 · Contacto</p>
@@ -39,7 +39,7 @@
         {% endif %}
         {% if profile.cv_url %}
         <a
-          href="{{ profile.cv_url }}"
+          href="{{ profile.cv_url if profile.cv_url.startswith('http') else static_prefix ~ '/' ~ profile.cv_url.removeprefix('static/').lstrip('/') }}"
           class="btn btn-ghost"
           target="_blank"
           rel="noopener noreferrer"

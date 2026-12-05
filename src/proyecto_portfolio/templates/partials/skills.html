@@ -1,4 +1,4 @@
-<section id="stack" class="section" data-animate>
+<section id="stack" class="section">
   <div class="container">
     <div class="section-header">
       <p class="section-kicker">// 03 · Stack Tecnológico</p>
@@ -10,14 +10,32 @@
 
     <div class="skills-grid">
       {% for group in skills %}
-      <div class="card skill-card">
-        <h3 class="card-title">{{ group.name }}</h3>
-        <ul class="tag-list">
+      <article class="card skill-card split-card" data-split-card>
+        <div class="card-top">
+          <div class="skill-card-head">
+            <span class="skill-index">0{{ loop.index }}</span>
+            <h3 class="card-title">{{ group.name }}</h3>
+          </div>
+          <button
+            type="button"
+            class="split-toggle js-split-toggle"
+            aria-expanded="false"
+            aria-label="Desglosar tecnologías de {{ group.name }}"
+          >
+            <span class="split-toggle-text">{{ group.items | length }}</span>
+            <span class="split-toggle-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+
+        <ul class="tag-list skill-tag-list">
           {% for item in group.items %}
-          <li class="tag">{{ item }}</li>
+          <li class="tag skill-chip" style="--chip-i: {{ loop.index0 }};">
+            <span class="skill-chip-num" aria-hidden="true">0{{ loop.index }}</span>
+            <span class="skill-chip-name">{{ item }}</span>
+          </li>
           {% endfor %}
         </ul>
-      </div>
+      </article>
       {% endfor %}
     </div>
   </div>

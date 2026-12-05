@@ -1,4 +1,4 @@
-<section id="trayectoria" class="section" data-animate>
+<section id="trayectoria" class="section">
   <div class="container">
     <div class="section-header">
       <p class="section-kicker">// 04 · Perfil, Ambiciones y Certificaciones</p>
@@ -38,27 +38,40 @@
           {% if obtained_certifications %}
           <div class="stack-list">
             {% for cert in obtained_certifications %}
-            <article class="cert-item">
-              <div class="card-top">
-                <span class="cert-name">{{ cert.name }}</span>
-                <span class="tag tag-status-ok">{{ cert.status.value }}</span>
-              </div>
-              <p class="muted">
-                {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
-              </p>
-              {% if cert.notes %}
-              <p class="card-desc">{{ cert.notes }}</p>
-              {% endif %}
-              {% if cert.credential_url %}
-              <a
-                href="{{ cert.credential_url }}"
-                class="nav-link"
-                target="_blank"
-                rel="noopener noreferrer"
+            <article class="cert-item cert-split{% if loop.first %} is-open{% endif %}" data-cert-split>
+              <button
+                type="button"
+                class="cert-split-trigger js-cert-toggle"
+                aria-expanded="{{ 'true' if loop.first else 'false' }}"
               >
-                Ver credencial →
-              </a>
-              {% endif %}
+                <span class="cert-split-head">
+                  <span class="cert-name">{{ cert.name }}</span>
+                  <span class="muted">
+                    {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
+                  </span>
+                </span>
+                <span class="cert-split-right">
+                  <span class="tag tag-status-ok">{{ cert.status.value }}</span>
+                  <span class="cert-chevron" aria-hidden="true">+</span>
+                </span>
+              </button>
+              <div class="cert-split-body">
+                <div class="cert-split-inner">
+                  {% if cert.notes %}
+                  <p class="card-desc">{{ cert.notes }}</p>
+                  {% endif %}
+                  {% if cert.credential_url %}
+                  <a
+                    href="{{ cert.credential_url }}"
+                    class="nav-link cert-cred-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver credencial →
+                  </a>
+                  {% endif %}
+                </div>
+              </div>
             </article>
             {% endfor %}
           </div>
@@ -75,17 +88,30 @@
           {% if pending_certifications %}
           <div class="stack-list">
             {% for cert in pending_certifications %}
-            <article class="cert-item">
-              <div class="card-top">
-                <span class="cert-name">{{ cert.name }}</span>
-                <span class="tag tag-status-pending">{{ cert.status.value }}</span>
+            <article class="cert-item cert-split{% if loop.first %} is-open{% endif %}" data-cert-split>
+              <button
+                type="button"
+                class="cert-split-trigger js-cert-toggle"
+                aria-expanded="{{ 'true' if loop.first else 'false' }}"
+              >
+                <span class="cert-split-head">
+                  <span class="cert-name">{{ cert.name }}</span>
+                  <span class="muted">
+                    {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
+                  </span>
+                </span>
+                <span class="cert-split-right">
+                  <span class="tag tag-status-pending">{{ cert.status.value }}</span>
+                  <span class="cert-chevron" aria-hidden="true">+</span>
+                </span>
+              </button>
+              <div class="cert-split-body">
+                <div class="cert-split-inner">
+                  {% if cert.notes %}
+                  <p class="card-desc">{{ cert.notes }}</p>
+                  {% endif %}
+                </div>
               </div>
-              <p class="muted">
-                {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
-              </p>
-              {% if cert.notes %}
-              <p class="card-desc">{{ cert.notes }}</p>
-              {% endif %}
             </article>
             {% endfor %}
           </div>

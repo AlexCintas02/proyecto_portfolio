@@ -1,0 +1,200 @@
+<section id="trayectoria" class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-kicker">// 04 · Perfil, Ambiciones y Certificaciones</p>
+      <h2 class="section-title">Trayectoria, objetivos y credenciales</h2>
+      <p class="about-bio">
+        Visión técnica, metas profesionales, formación universitaria y estado de certificaciones.
+      </p>
+    </div>
+
+    {% if profile.ambitions %}
+    <div class="about-block" id="ambiciones">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Ambiciones y próximos objetivos</h3>
+      </div>
+      <div class="ambitions-grid">
+        {% for goal in profile.ambitions %}
+        <article class="card ambition-card">
+          <span class="ambition-index">0{{ loop.index }}</span>
+          <p class="ambition-text">{{ goal }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if has_certifications %}
+    <div class="about-block" id="certificaciones">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Certificaciones obtenidas y pendientes</h3>
+      </div>
+      <div class="two-col-grid">
+        <div class="card">
+          <div class="card-top">
+            <h4 class="card-title">Obtenidas</h4>
+            <span class="tag tag-status-ok">{{ obtained_certifications | length }}</span>
+          </div>
+          {% if obtained_certifications %}
+          <div class="stack-list">
+            {% for cert in obtained_certifications %}
+            <article class="cert-item cert-split{% if loop.first %} is-open{% endif %}" data-cert-split>
+              <button
+                type="button"
+                class="cert-split-trigger js-cert-toggle"
+                aria-expanded="{{ 'true' if loop.first else 'false' }}"
+              >
+                <span class="cert-split-head">
+                  <span class="cert-name">{{ cert.name }}</span>
+                  <span class="muted">
+                    {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
+                  </span>
+                </span>
+                <span class="cert-split-right">
+                  <span class="tag tag-status-ok">{{ cert.status.value }}</span>
+                  <span class="cert-chevron" aria-hidden="true">+</span>
+                </span>
+              </button>
+              <div class="cert-split-body">
+                <div class="cert-split-inner">
+                  {% if cert.notes %}
+                  <p class="card-desc">{{ cert.notes }}</p>
+                  {% endif %}
+                  {% if cert.credential_url %}
+                  <a
+                    href="{{ cert.credential_url }}"
+                    class="nav-link cert-cred-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Ver credencial →
+                  </a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="muted">Sin certificaciones obtenidas registradas todavía.</p>
+          {% endif %}
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <h4 class="card-title">En curso y pendientes</h4>
+            <span class="tag tag-status-pending">{{ pending_certifications | length }}</span>
+          </div>
+          {% if pending_certifications %}
+          <div class="stack-list">
+            {% for cert in pending_certifications %}
+            <article class="cert-item cert-split{% if loop.first %} is-open{% endif %}" data-cert-split>
+              <button
+                type="button"
+                class="cert-split-trigger js-cert-toggle"
+                aria-expanded="{{ 'true' if loop.first else 'false' }}"
+              >
+                <span class="cert-split-head">
+                  <span class="cert-name">{{ cert.name }}</span>
+                  <span class="muted">
+                    {{ cert.issuer }}{% if cert.date %} · {{ cert.date }}{% endif %}
+                  </span>
+                </span>
+                <span class="cert-split-right">
+                  <span class="tag tag-status-pending">{{ cert.status.value }}</span>
+                  <span class="cert-chevron" aria-hidden="true">+</span>
+                </span>
+              </button>
+              <div class="cert-split-body">
+                <div class="cert-split-inner">
+                  {% if cert.notes %}
+                  <p class="card-desc">{{ cert.notes }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="muted">Sin certificaciones pendientes registradas.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="about-block" id="formacion">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Formación académica</h3>
+      </div>
+      <div class="stack-list">
+        {% for edu in education %}
+        <article class="card">
+          <div class="card-top">
+            <strong>{{ edu.degree }}</strong>
+            <span class="muted">{{ edu.start_year }} – {{ edu.expected_graduation }}</span>
+          </div>
+          <p class="muted">
+            {{ edu.institution }}{% if edu.specialty %} · {{ edu.specialty }}{% endif %}
+          </p>
+
+          {% if edu.thesis_title %}
+          <div class="thesis-box">
+            <strong>TFG:</strong> {{ edu.thesis_title }}
+            {% if edu.thesis_summary %}
+            <p class="muted">{{ edu.thesis_summary }}</p>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if edu.highlights %}
+          <ul class="bullet-list">
+            {% for item in edu.highlights %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if has_experience %}
+    <div class="about-block" id="experiencia">
+      <div class="subsection-header">
+        <h3 class="subsection-title">Experiencia</h3>
+      </div>
+      <div class="stack-list">
+        {% for exp in experience %}
+        <article class="card">
+          <div class="card-top">
+            <strong>{{ exp.role }} — {{ exp.organization }}</strong>
+            <span class="muted">
+              {{ exp.start_date }} – {{ exp.end_date if exp.end_date else "Actualidad" }}
+            </span>
+          </div>
+          {% if exp.location %}
+          <p class="muted">{{ exp.location }}</p>
+          {% endif %}
+          <p>{{ exp.summary }}</p>
+          {% if exp.highlights %}
+          <ul class="bullet-list">
+            {% for item in exp.highlights %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if exp.tech_stack %}
+          <ul class="tag-list">
+            {% for tech in exp.tech_stack %}
+            <li class="tag">{{ tech }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>

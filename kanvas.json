@@ -15,21 +15,79 @@
     {
       "id": "T-01",
       "title": "Bootstrap del Stack Técnico",
-      "state": "proposed",
+      "state": "done",
       "group": "PREP",
       "at": "2026-12-04T15:21:01Z",
       "by": "ailicia",
-      "desc": "**Prioridad:** critical\n\n## Prompt del agente\nActúa como un Senior Software Engineer. Inicializa un proyecto de Python utilizando `uv`. Crea la siguiente estructura de directorios: `src/`, `tests/`, `docs/`, y `requirements.txt`. Configura un archivo `.env.example` con variables básicas. Crea un archivo `src/main.py` que imprima 'Portfolio initialized' y un test en `tests/test_init.py` que verifique que la función de inicio se ejecuta correctamente. Ejecuta `uv run pytest` para validar que todo esté en orden.\n\n## Criterios de aceptación\n- [ ] Proyecto inicializado con `uv` y estructura de carpetas `src/`, `tests/`, `docs/`.\n- [ ] Archivo `.env.example` presente.\n- [ ] Test de humo inicial pasando con `uv run pytest`."
+      "desc": "**Prioridad:** critical\n\n## Prompt del agente\nrealiza una investigación y ejemplos de webs-portfolio, que sirvan como presentacion de un perfil como el mio, estudiante de ultimo año de ingeniería informatica, y de mis proyectos. La web debe ser visualmente agradable, con dinamismo al hacer scroll, animaciones, etc. Se debe poder acceder a esta web desde un enlace en mi curriculum. La web o portfolio dinamico se debe poder actualizar con facilidad si cambia alguno de mis datos y priorizo mostrar proyectos en lugar de experiencia laboral. Todo se debe poder desarrollar y mantener de forma gratuita. Cuando termines la investigacion, crea un archivo documentacion.md con todo el stack tecnológico a usar, el scope de la aplicacion y todos sus requisitos en base a este prompt\n\n## Criterios de aceptación\n- [ ] Proyecto inicializado con `uv` y estructura de carpetas `src/`, `tests/`, `docs/`.\n- [ ] Archivo `.env.example` presente.\n- [ ] Test de humo inicial pasando con `uv run pytest`."
     },
     {
       "id": "T-02",
       "title": "Estructura de Componentes y Layout",
-      "state": "proposed",
+      "state": "done",
       "group": "DEV",
       "deps": ["T-01"],
       "at": "2026-12-04T15:21:01Z",
       "by": "ailicia",
-      "desc": "**Prioridad:** high\n\n## Prompt del agente\nActúa como un Frontend Engineer especializado en Python/Web frameworks. Implementa la estructura básica del portfolio en la carpeta `src/`. Crea un componente para la sección 'Hero' (introducción) y una sección de 'Proyectos' que acepte una lista de objetos (nombre, descripción, link). Asegúrate de que el código esté modularizado y utiliza tipos de datos de Pydantic para validar la entrada de datos de los proyectos. Verifica la implementación con un test unitario que valide que la estructura de datos del portfolio es correcta.\n\n## Criterios de aceptación\n- [ ] Componente de navegación y hero section implementados.\n- [ ] Ruta de navegación funcional para secciones de 'Proyectos' y 'Sobre mí'.\n- [ ] Test de renderizado básico pasando."
+      "desc": "**Prioridad:** high\n\n## Prompt del agente\nLee todos los archivos de documentacion generados en el proyecto bitacora, arquitectura, contenido y despligue. A partir de ellos trabaja para crear una primera version muy simple del proyecto que se explica en estos archivos, no te esfuerces demasiado en el apartado visual que sea un prototipo básico y que se pueda desplegar ya para tener una idea visual de como queda y poder especificar cambios a partir de esa primera propuesta\n\n## Criterios de aceptación\n- [ ] Componente de navegación y hero section implementados.\n- [ ] Ruta de navegación funcional para secciones de 'Proyectos' y 'Sobre mí'.\n- [ ] Test de renderizado básico pasando."
+    },
+    {
+      "id": "T-03",
+      "title": "Definición de Modelos de Datos y Contenido",
+      "state": "done",
+      "group": "PREP",
+      "at": "2026-12-04T15:38:37Z",
+      "by": "ailicia",
+      "desc": "**Prioridad:** medium\n\n## Prompt del agente\nlee el archivo documentacion.md. A partir de ahi crea un archivo bitacora.md y crea todos los archivos vacios y la estructura del proyecto para poder abordar el proyecto. Cuando los archivos vacios ya existan en el proyecto y la estructura este completa, en el archivo bitacora.md pon las tecnologias que se van a utilizar y el porque, con un resumen de como abordar cada desarrollo de cada archivo\n\n## Criterios de aceptación\n- [ ] Documento de arquitectura de datos aprobado\n- [ ] Esquemas de Pydantic para Proyectos y Experiencia definidos\n- [ ] Validación de tipos de datos en el archivo de documentación"
+    },
+    {
+      "id": "T-04",
+      "title": "Implementación de Funcionalidades Core",
+      "state": "done",
+      "group": "DEV",
+      "deps": ["T-02"],
+      "at": "2026-12-04T16:34:20Z",
+      "by": "ailicia",
+      "desc": "**Prioridad:** high\n\n## Prompt del agente\nrevisa todos los documentos del proyecto, analiza el estado actual. Tras esto actualiza el documento de bitacora para reflejar todos los cambios y un pequeño apartado resumen de como desplegar la web para verla. Tras esto, implementa en los archivos algunos cambios visuales, quiero que los colores del portfolio sean negro con detalles rojos y letras blancas, para que se mimetice con el modo oscuro de cualquier navegador. Quiero un primer apartado sobre mi, inventa lo que quieras de momento y ya te actualizare los datos. El proyecto principal que va a funcionar como escaparate es AI-licia, un bot de IA local que me permite coordinar proyectos, agentes de antigravity, expandir conocimiento etc. La idea es poder poner ahi informacion del proyecto y algunas demos visuales para demostrar su funcionamiento con fotos videos o cualquier otra cosa. Debajo de eso iran proyectos menores y otros tipos de desarrollos, de momento tambien puedes poner un placeholder, no pierdas mucho tiempo. Tambien puedes poner placeholder de mi stack tecnologico, perfil personal, ambiciones, certificados obtenidos y pendientes etc, lo que consideres mas relevante\n\n## Criterios de aceptación\n- [ ] Funcionalidad principal implementada y testeada\n- [ ] Integración con la estructura básica definida en T-02"
+    },
+    {
+      "id": "DEV-01",
+      "title": "Modificación yalm",
+      "state": "done",
+      "group": "DEV",
+      "deps": ["T-04"],
+      "at": "2026-12-04T17:32:17Z",
+      "by": "human",
+      "desc": "Lee el archivo datos_ejemplo.md. Tras esto, cambia el archivo portfolio.yaml manteniendo la estructura pero con el contenido que has podido ver en datos_ejemplo, es decir, adapta portfolio.yaml para que mantenga estructura y por tanto pase el test pero que los datos dejen de ser placeholders y pasen a ser todos los que ves en el archivo datos_ejemplo.md"
+    },
+    {
+      "id": "DEV-02",
+      "title": "Desarrollo de parte movil y animaciones.",
+      "state": "done",
+      "group": "DEV",
+      "at": "2026-12-04T17:55:58Z",
+      "by": "human",
+      "desc": "El siguiente paso viendo ya que me hago a la idea de como funciona, viendo que me gusta la combinación de colores y demas, seria implementar algo mas de fluidez a la web. basándonos en modelos de web como las de apple o samsung, la idea es que haya mas dinamismo, que los diferentes apartados se muevan según el usuario haga scroll y en general que no sea tan estático, todo manteniendo la estructura actual o haciendo cambios mínimos. También tengo que poder ver la preview ejecutando uv run serve desde la consola con estos cambios, puedes lucirte y ponerlo a tu gusto como consideres"
+    },
+    {
+      "id": "DEV-03",
+      "title": "Desarrollo de animaciones",
+      "state": "done",
+      "group": "DEV",
+      "deps": ["DEV-02"],
+      "at": "2026-12-04T18:09:54Z",
+      "by": "human",
+      "desc": "La web esta cogiendo un tono mas profesional pero aun queda un poco sosa, me gustaría que tuviera alguna otra animación que no solo sea las cosas saliendo desde abajo, que algún tablero se de la vuelta al pulsar para tener mas información o que se dividan mas al pulsar, no se, ponte creativo pero hazla mas animada y con mas detalles, también me gustaría cambiar el fondo para que no sea negro plano, podríamos poner un patrón de binario o de panal de abejas, algo que le de algo de textura. Mantengo, ponte creativo y toma inspiración de lo que mas te guste a ti"
+    },
+    {
+      "id": "DEV-04",
+      "title": "Depuracion",
+      "state": "done",
+      "group": "DEV",
+      "deps": ["DEV-03"],
+      "at": "2026-12-04T18:20:44Z",
+      "by": "human",
+      "desc": "Analiza el proyecto, tal y como esta ahora mismo con todos sus archivos, necesito que lo depures y refactorices al máximo, borra los archivos que no sirvan como los docs, bitácora etc, borra las lineas de código que no aporten, tecnologías que no se usen en la versión final o elementos sobrantes como los test. Quiero que quede con lo justo para que mantenga la estructura, contenido, animaciones etc que tiene ahora mismo. Todo lo demas que sobre o no aporte quítalo, tras esto crea un archivo .md muy breve que me explique como añadir videos, fotos o cualquier otro contenido soportado y como desplegar la web con GitHub cuando este completa"
     }
   ]
 }

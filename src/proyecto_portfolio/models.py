@@ -96,7 +96,7 @@ class Project(StrictModel):
     tech_stack: list[str] = Field(..., min_length=1, max_length=15)
     highlights: list[str] = Field(default_factory=list, max_length=6)
     demos: list[ProjectDemo] = Field(default_factory=list, max_length=8)
-    repo_url: HttpUrl
+    repo_url: HttpUrl | None = None
     demo_url: HttpUrl | None = None
     date: str = Field(..., pattern=r"^\d{4}(?:-(?:0[1-9]|1[0-2]))?$")
     order: int = Field(default=0, ge=0)
@@ -184,8 +184,6 @@ class PortfolioData(StrictModel):
         exp_ids = [e.id for e in self.experience]
         if len(set(exp_ids)) != len(exp_ids):
             raise ValueError("Los IDs de experience deben ser únicos")
-        if sum(1 for p in self.projects if p.is_flagship) > 1:
-            raise ValueError("Solo puede existir un proyecto principal (is_flagship=True)")
         return self
 
     @property
@@ -212,8 +210,12 @@ class PortfolioData(StrictModel):
         )
 
     @property
+    def flagship_projects(self) -> list[Project]:
+        return [p for p in self.sorted_projects if p.is_flagship]
+
+    @property
     def flagship_project(self) -> Project | None:
-        return next((p for p in self.sorted_projects if p.is_flagship), None)
+        return self.flagship_projects[0] if self.flagship_projects else None
 
     @property
     def secondary_projects(self) -> list[Project]:
@@ -221,5 +223,5 @@ class PortfolioData(StrictModel):
 
     @property
     def available_categories(self) -> list[str]:
-        source = self.secondary_projects if self.flagship_project else self.sorted_projects
+        source = self.secondary_projects if self.flagship_projects else self.sorted_projects
         return list(dict.fromkeys(p.category.value for p in source))

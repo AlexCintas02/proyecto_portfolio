@@ -1,44 +1,44 @@
 # Fuente única de verdad del portfolio.
-# Edita este archivo para actualizar tus datos personales, AI-licia, proyectos, stack o certificaciones.
+# Edita este archivo para actualizar tus datos personales, escaparate, proyectos, stack o certificaciones.
 
 site:
-  title: "Alejandro Cintas | Ingeniería Informática, IA y Gestión Ágil"
-  description: "Portfolio de Alejandro Cintas Jiménez: orquestación de agentes de IA en local (AI-licia), gestión ágil de proyectos y desarrollo en Python."
+  title: "Alejandro Cintas | Ingeniería Informática, Gestión Ágil e IA"
+  description: "Portfolio de Alejandro Cintas Jiménez: orquestación de agentes de IA en local (AI-licia), diseño de producto (Project Concord) y gestión ágil."
   lang: "es"
   base_url: "https://alexcintas02.github.io/proyecto_portfolio"
 
 profile:
   name: "Alejandro Cintas Jiménez"
   headline: "Ingeniería Informática · Gestión Ágil e IA Aplicada"
-  subheadline: "Construyo flujos de trabajo con agentes de IA en local y organizo proyectos técnicos aplicando Scrum y Kanban."
-  bio: "Estoy terminando Ingeniería Informática en la Universidad de Jaén, tras pasar estancias académicas en Japón y Serbia. Me interesa el punto donde se cruzan la gestión de proyectos técnicos y la inteligencia artificial práctica: bajar requisitos a tareas claras, montar flujos reproducibles y usar agentes de IA manteniendo el control humano sobre lo que se ejecuta en local. Ahora mismo reparto mi tiempo entre el TFG y la evolución de AI-licia."
-  location: "Córdoba, España"
+  subheadline: "Construyo flujos de trabajo con agentes de IA en local, coordino proyectos técnicos con Scrum y Kanban y lanzo productos desde cero."
+  bio: "Estoy terminando Ingeniería Informática en la Universidad de Jaén, tras estancias académicas en Japón y Serbia. Me interesa el punto donde se cruzan la gestión de proyectos técnicos y la inteligencia artificial práctica: bajar requisitos a tareas claras, coordinar entregas iterativas y usar agentes de IA manteniendo control humano sobre lo que se ejecuta en local. Ahora mismo reparto mi tiempo entre el TFG, AI-licia y Project Concord."
+  location: "Cabra, Andalucía, España"
   availability: "Buscando prácticas en Project Management, metodologías ágiles o IA aplicada"
   email: "alexcintas02@gmail.com"
-  cv_url: null
+  cv_url: "static/assets/Alejandro_cv.pdf"
   og_image: null
   focus_areas:
     - "Gestión ágil de proyectos técnicos (Scrum, Kanban y priorización de backlog)"
     - "Orquestación de agentes de IA en local con supervisión humana (Human-in-the-loop)"
+    - "Diseño y lanzamiento de producto con validación iterativa y criterio técnico"
     - "Arquitectura híbrida de inferencia (modelos locales con Ollama + APIs)"
-    - "Automatización de flujos de trabajo y experimentación reproducible en Python"
   ambitions:
     - "Evolucionar AI-licia hacia una herramienta open source fácil de instalar y compatible con distintos agentes de terminal."
-    - "Obtener la certificación Professional Scrum Master (PSM I) y cursar el Máster en Ingeniería de Software e IA en Málaga."
-    - "Incorporarme a un equipo técnico donde pueda crecer hacia roles de Project Management, coordinación de producto o ingeniería de IA."
-    - "Combinar criterio de gestión con base técnica real en arquitectura, datos y despliegue."
+    - "Hacer crecer Project Concord junto a estudiantes de intercambio reales ampliando convenios y reseñas verificadas."
+    - "Obtener la certificación Professional Scrum Master (PSM I) a principios de 2027 y cursar el Máster en Ingeniería de Software e IA."
+    - "Incorporarme a un equipo técnico donde aportar criterio de gestión, metodologías ágiles e integración práctica de IA."
   socials:
     github: "https://github.com/alexcintas02"
     linkedin: "https://www.linkedin.com/in/alejandro-cintas-jimenez-177977305"
 
 projects:
   # ============================================================================
-  # PROYECTO PRINCIPAL (is_flagship: true)
+  # ESCAPARATE DUAL (is_flagship: true)
   # ============================================================================
   - id: "ai-licia"
     title: "AI-licia — Asistente personal y orquestador de proyectos"
-    tagline: "Se trata de un bot autoalojado en Telegram para gestionar tableros Kanban, transcribir notas de voz, curar artículos y lanzar agentes en local."
-    description: "Es el proyecto más completo que he construido por mi cuenta. Corre de forma continua en un portatil dedicado como servidor doméstico accesible por Tailscale y me sirve como centro de trabajo para coordinar el TFG, proyectos paralelos y seguimiento técnico desde el móvil o la terminal."
+    tagline: "Bot autoalojado en Telegram para gestionar tableros Kanban, transcribir notas de voz, curar artículos y lanzar agentes en local."
+    description: "Es el proyecto técnico más completo que he construido por mi cuenta. Corre de forma continua en un portátil dedicado como servidor doméstico accesible por Tailscale y me sirve como centro de trabajo para coordinar el TFG, proyectos paralelos y seguimiento técnico desde el móvil o la terminal."
     problem: "Trabajar en varios proyectos a la vez me hacía perder contexto entre ideas grabadas en movilidad, tareas pendientes en distintos repositorios y la lectura semanal de novedades en IA y gestión."
     solution: "Un bot de Telegram en Python orquestado con LangGraph que decide cuándo usar modelos locales (Ollama / Gemma 4) y cuándo usar la API de Gemini. Genera tarjetas en tableros Kanvas, alimenta un RAG propio con enlaces web y despacha tareas acotadas a agentes de Antigravity en worktrees aislados."
     featured: true
@@ -69,7 +69,7 @@ projects:
         tag: "Multi-Agente"
         media_type: "video"
         src: "static/assets/Video2.mp4"
-        caption: "Captura o vídeo del flujo de delegación controlada: AI-licia lanza un agente sobre una rama aislada y devuelve el resultado para revisión humana."
+        caption: "Flujo de delegación controlada: AI-licia lanza un agente sobre una rama aislada y devuelve el resultado para revisión humana."
       - title: "Curación semanal y base de conocimiento local"
         tag: "RAG / Radar"
         media_type: "image"
@@ -80,19 +80,64 @@ projects:
     date: "2026-12"
     order: 0
 
+  - id: "project-concord"
+    title: "Project Concord — Plataforma de movilidad internacional (Erasmus)"
+    tagline: "Plataforma independiente y gratuita para elegir destino Erasmus con mapa interactivo, reseñas reales y herramientas de decisión."
+    description: "Concebí, diseñé y lancé de principio a fin una plataforma comunitaria para estudiantes de intercambio. Reúne más de 1.400 universidades, convenios reales de movilidad de la Universidad de Jaén y utilidades abiertas sin registro para comparar destinos, calcular presupuestos y consultar experiencias reales."
+    problem: "Elegir destino de intercambio suele depender de PDFs interminables de convenios, foros desactualizados o el boca a boca. Faltaba una guía clara donde conectar a estudiantes con dudas reales con quienes ya han vuelto de ese destino."
+    solution: "Un producto web planteado a coste 0 €/mes en sus fases iniciales: atlas de universidades con mapa interactivo, reseñas guiadas en menos de dos minutos con moderación y traducción automática (ES/EN) mediante Gemini API, comparador cara a cara, calculadora de beca Erasmus+ y Pasaporte Erasmus descargable."
+    featured: true
+    is_flagship: true
+    category: "Web"
+    tech_stack:
+      - "Product Ownership"
+      - "Diseño de Producto"
+      - "Gemini API"
+      - "Next.js"
+      - "Tailwind CSS"
+      - "Supabase"
+      - "Vercel"
+      - "GitHub Actions"
+    highlights:
+      - "Concepción, diseño de producto y lanzamiento end-to-end con validación iterativa junto a beta testers internacionales."
+      - "Más de 1.400 universidades y convenios reales de movilidad de la Universidad de Jaén integrados cuidando el cumplimiento legal."
+      - "Pipeline con Gemini API que modera críticas sin nombres propios, traduce reseñas (ES/EN) y genera Pasaportes Erasmus compartibles."
+      - "Herramientas abiertas sin registro: comparador de hasta 3 universidades, recomendador y calculadora de beca Erasmus+."
+    demos:
+      - title: "Atlas y mapa interactivo de destinos"
+        tag: "Atlas y Mapa"
+        media_type: "video"
+        src: "static/assets/concord_atlas.mp4"
+        caption: "Exploración de más de 1.400 universidades sobre mapa interactivo con filtros por región y país y métricas visuales de coste, alojamiento y ambiente."
+      - title: "Calculadora de presupuesto y beca Erasmus+"
+        tag: "Calculadora"
+        media_type: "video"
+        src: "static/assets/concord_calculadora.mp4"
+        caption: "Estimación en tiempo real del gasto mensual frente a la beca Erasmus+ ajustando duración, tipo de alojamiento y estilo de vida."
+      - title: "Pasaporte Erasmus compartible"
+        tag: "Pasaporte"
+        media_type: "video"
+        src: "static/assets/concord_pasaporte.mp4"
+        caption: "Al publicar una reseña en menos de 2 minutos se genera una tarjeta 9:16 con arquetipo por IA en 3 estilos descargables (Boarding Pass, Minimal y Sticker)."
+    repo_url: null
+    demo_url: "https://project-concord-umber.vercel.app"
+    date: "2026-12"
+    order: 1
+
   # ============================================================================
   # OTROS PROYECTOS REALES
   # ============================================================================
   - id: "tfg-agentes-llm"
     title: "Evaluación de Arquitecturas de Agentes LLM (TFG)"
-    tagline: "Entorno reproducible de experimentación con modelos de lenguaje desarrollado como proyecto culmen de mi desarrollo como estudiante de Ingeniería Informática."
+    tagline: "Entorno reproducible de experimentación con modelos de lenguaje desarrollado como proyecto culmen de mi grado en Ingeniería Informática."
     description: "Trabajo de Fin de Grado centrado en construir y auditar un banco de pruebas automatizado para sistemas conversacionales basados en agentes LLM. Por confidencialidad académica durante la fase de investigación, los detalles del caso de uso permanecen privados."
     problem: "Evaluar flujos con distintos modelos de lenguaje de forma rigurosa exige aislar dependencias, fijar parámetros de ejecución y medir resultados sin depender de pruebas manuales."
-    solution: "Entorno modular en Python gestionado con uv y pytest, orquestación multi-modelo a través de LiteLLM y planificación dividida en paquetes de trabajo (WP) sobre tableros Kanban."
+    solution: "Entorno modular en Python gestionado con uv y pytest, orquestación multi-modelo a través de LiteLLM y LangGraph, y planificación dividida en paquetes de trabajo (WP) sobre tableros Kanban."
     featured: true
     category: "TFG"
     tech_stack:
       - "Python"
+      - "LangGraph"
       - "LiteLLM"
       - "Gemini API"
       - "uv"
@@ -103,18 +148,18 @@ projects:
       - "Desarrollado junto a mis tutores del grupo de investigación SINAI de la Universidad de Jaén."
       - "Pipeline reproducible para ejecutar evaluaciones comparativas entre modelos comerciales y de pesos abiertos."
       - "Gestión del proyecto por paquetes de trabajo con registro de incidencias y trazabilidad de experimentos."
-    repo_url: "https://github.com/alexcintas02" # Repositorio privado por confidencialidad académica (enlace al perfil de GitHub para cumplir esquema HttpUrl)
+    repo_url: null
     date: "2026-11"
-    order: 1
+    order: 2
 
   - id: "kittrack-scrum"
     title: "KitTrack — Gestión Ágil de Producto (Japón)"
     tagline: "Planificación y liderazgo Scrum de un sistema de gestión de equipamiento de laboratorio desarrollado íntegramente en inglés."
     description: "Proyecto final de Ingeniería de Software durante mi estancia en Ritsumeikan University (Osaka). Asumí el rol de Project Manager y Scrum Master para coordinar el diseño funcional y la hoja de ruta de una aplicación de reservas, control de estado e incidencias de material."
     problem: "Organizar el ciclo completo de un producto con un plazo cerrado de 12 semanas, repartiendo carga realista entre backend, interfaz, QA y Product Owner."
-    solution: "Planificación en 6 sprints de dos semanas con historias de usuario priorizadas, estimación mediante secuencia de Fibonacci, seguimiento visual en Trello y definición de ceremonias Scrum."
+    solution: "Planificación en 6 sprints de dos semanas con historias de usuario priorizadas, estimación mediante secuencia de Fibonacci, seguimiento visual en Trello y facilitación de ceremonias Scrum."
     featured: true
-    category: "Sistemas" # Adaptado al enum ProjectCategory existente (origen en datos_ejemplo.md: "Gestión Ágil")
+    category: "Sistemas"
     tech_stack:
       - "Scrum"
       - "Kanban"
@@ -123,12 +168,12 @@ projects:
       - "Product Backlog"
       - "Estimación Fibonacci"
     highlights:
-      - "Coordinación de un equipo de 5 perfiles técnicos y de negocio trabajando en inglés."
-      - "Definición de la visión de producto, 8 historias de usuario priorizadas y desglose por horas de cada sprint."
-      - "Estructuración de Daily Scrums y Sprint Reviews para recoger feedback temprano y ajustar el backlog."
-    repo_url: "https://github.com/alexcintas02" # Sin repositorio público (enlace al perfil de GitHub para cumplir esquema HttpUrl)
+      - "Coordinación de un equipo de 5 perfiles técnicos y de negocio trabajando en inglés durante 6 sprints."
+      - "Definición de la visión de producto, historias de usuario priorizadas y desglose por horas de cada sprint."
+      - "Facilitación de Daily Scrums y Sprint Reviews para resolver bloqueos y alinear requisitos con stakeholders."
+    repo_url: null
     date: "2026-07"
-    order: 2
+    order: 3
 
   - id: "ia-y-algoritmia"
     title: "Modelado en PyTorch y Algoritmos Metaheurísticos"
@@ -148,9 +193,9 @@ projects:
     highlights:
       - "Preprocesado masivo de datasets de partidas PGN a formato Parquet para entrenamiento eficiente en PyTorch."
       - "Implementación y análisis empírico de algoritmos Greedy, Local Search y evolutivos (OX2, MOC y selección por torneo)."
-    repo_url: "https://github.com/alexcintas02" # Sin repositorio público (enlace al perfil de GitHub para cumplir esquema HttpUrl)
+    repo_url: null
     date: "2026-11"
-    order: 3
+    order: 4
 
 skills:
   - name: "Gestión Ágil y Producto"
@@ -158,7 +203,7 @@ skills:
       - "Scrum"
       - "Kanban"
       - "Gestión de Backlogs"
-      - "Trello & Redmine"
+      - "Trello & Jira"
       - "Kanvas"
       - "Documentación Técnica"
   - name: "IA y Orquestación de Agentes"
@@ -166,25 +211,25 @@ skills:
       - "LangGraph"
       - "Ollama (LLMs locales)"
       - "LiteLLM"
-      - "RAG / Embeddings"
+      - "RAG / Memoria local"
+      - "Prompt Engineering"
       - "PyTorch"
-      - "Langfuse"
   - name: "Lenguajes y Datos"
     items:
       - "Python"
       - "C++"
       - "Java"
-      - "SQL / SQLite"
-      - "Pandas"
-      - "Bash"
-  - name: "Sistemas y Flujo de Desarrollo"
+      - "JavaScript"
+      - "SQL / Supabase"
+      - "Pandas & Bash"
+  - name: "Sistemas y Entornos"
     items:
       - "Git & Git Worktrees"
       - "Docker / OrbStack"
       - "Linux / macOS (Zsh)"
       - "Tailscale & tmux"
       - "uv & pytest"
-      - "Inglés (C1)"
+      - "Inglés (C1) · Japonés (básico)"
 
 education:
   - institution: "Universidad de Jaén (UJA)"
@@ -195,15 +240,15 @@ education:
     thesis_title: "Evaluación automatizada de arquitecturas de agentes LLM"
     thesis_summary: "Diseño de un entorno reproducible para experimentar y evaluar sistemas basados en modelos de lenguaje dentro del grupo de investigación SINAI."
     highlights:
-      - "Estancia académica internacional en Ritsumeikan University (Osaka, Japón · Kansai Program, 2026)."
-      - "Estancia Erasmus+ en University of Kragujevac (Serbia, 2025–2026)."
+      - "Intercambio internacional en Ritsumeikan University (Osaka, Japón · Kansai Program, Mar. 2026 – Jul. 2026)."
+      - "Programa Erasmus+ y prácticas en University of Kragujevac (Serbia, Sep. 2025 – Feb. 2026)."
       - "Colaboración en investigación con el grupo SINAI (UJA) y competencia profesional en inglés (C1)."
 
 certifications:
   - name: "Professional Scrum Master I (PSM I)"
     issuer: "Scrum.org"
     status: "En curso"
-    date: "Previsto 2027"
+    date: "Principios 2027"
     notes: "Preparación del examen oficial para acreditar conocimientos en Scrum y gestión ágil de equipos."
   - name: "Introducción a la Inteligencia Artificial"
     issuer: "DataHack"

@@ -1,25 +1,29 @@
-/* Alternador de tema (oscuro negro/rojo por defecto, con opción clara) */
+/* Alternador de tema: claro editorial por defecto, variante oscura editorial mate */
 
 function initThemeToggle() {
   const toggleBtn = document.getElementById("theme-toggle");
   if (!toggleBtn) return;
 
   const root = document.documentElement;
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  function syncButton() {
-    const isLight = root.classList.contains("light");
-    toggleBtn.setAttribute("aria-pressed", String(!isLight));
-    toggleBtn.textContent = isLight ? "Modo oscuro" : "Modo claro";
+  function syncThemeUI() {
+    const isDark = root.classList.contains("dark");
+    toggleBtn.setAttribute("aria-pressed", String(isDark));
+    toggleBtn.textContent = isDark ? "Modo claro" : "Modo oscuro";
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#131416" : "#F7F5F0");
+    }
   }
 
-  syncButton();
+  syncThemeUI();
 
   toggleBtn.addEventListener("click", () => {
-    const switchingToLight = !root.classList.contains("light");
-    root.classList.toggle("light", switchingToLight);
-    root.classList.toggle("dark", !switchingToLight);
-    localStorage.setItem("portfolio-theme", switchingToLight ? "light" : "dark");
-    syncButton();
+    const switchingToDark = !root.classList.contains("dark");
+    root.classList.toggle("dark", switchingToDark);
+    root.classList.toggle("light", !switchingToDark);
+    localStorage.setItem("portfolio-theme", switchingToDark ? "dark" : "light");
+    syncThemeUI();
   });
 }
 

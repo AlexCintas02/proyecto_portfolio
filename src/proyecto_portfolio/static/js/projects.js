@@ -1,37 +1,53 @@
-/* Filtrado por categoría, selector de demos visuales y modal de detalle */
+/* Selector de demos por proyecto, filtrado por categoría y modal de detalle */
 
 function initDemoTabs() {
-  const demoTabs = document.querySelectorAll(".demo-tab");
-  const demoPanels = document.querySelectorAll(".demo-panel");
-  if (!demoTabs.length || !demoPanels.length) return;
+  const demoContainers = document.querySelectorAll(".flagship-demos");
+  if (!demoContainers.length) return;
 
-  demoTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const targetIndex = tab.dataset.demoIndex;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      demoTabs.forEach((btn) => {
-        const active = btn === tab;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
+  if (reducedMotion.matches) {
+    document.querySelectorAll(".flagship-demos video").forEach((video) => {
+      video.removeAttribute("autoplay");
+      if (typeof video.pause === "function") video.pause();
+    });
+  }
 
-      if (window.innerWidth <= 768 && typeof tab.scrollIntoView === "function") {
-        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
+  demoContainers.forEach((container) => {
+    const demoTabs = container.querySelectorAll(".demo-tab");
+    const demoPanels = container.querySelectorAll(".demo-panel");
+    if (!demoTabs.length || !demoPanels.length) return;
 
-      demoPanels.forEach((panel) => {
-        const match = panel.dataset.demoPanel === targetIndex;
-        panel.hidden = !match;
-        panel.classList.remove("is-entering");
-        if (match) {
-          void panel.offsetWidth;
-          panel.classList.add("is-entering");
-        } else {
+    demoTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const targetIndex = tab.dataset.demoIndex;
+
+        demoTabs.forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        if (window.innerWidth <= 768 && typeof tab.scrollIntoView === "function") {
+          tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+
+        demoPanels.forEach((panel) => {
+          const match = panel.dataset.demoPanel === targetIndex;
           const video = panel.querySelector("video");
-          if (video && typeof video.pause === "function") {
+          panel.hidden = !match;
+          panel.classList.remove("is-entering");
+
+          if (match) {
+            void panel.offsetWidth;
+            panel.classList.add("is-entering");
+            if (video && !reducedMotion.matches && typeof video.play === "function") {
+              video.play().catch(() => {});
+            }
+          } else if (video && typeof video.pause === "function") {
             video.pause();
           }
-        }
+        });
       });
     });
   });
@@ -53,23 +69,9 @@ function initProjects() {
         btn.setAttribute("aria-pressed", String(active));
       });
 
-      if (window.innerWidth <= 768 && typeof button.scrollIntoView === "function") {
-        button.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-
-      let visibleIndex = 0;
       projectCards.forEach((card) => {
         const category = card.dataset.category;
-        const visible = selected === "all" || category === selected;
-        card.hidden = !visible;
-        card.classList.remove("is-filter-enter");
-        if (visible) {
-          card.classList.add("is-visible");
-          card.style.setProperty("--filter-i", String(visibleIndex));
-          void card.offsetWidth;
-          card.classList.add("is-filter-enter");
-          visibleIndex += 1;
-        }
+        card.hidden = selected !== "all" && category !== selected;
       });
     });
   });
@@ -139,15 +141,29 @@ function initProjects() {
       techList.appendChild(li);
     });
 
-    const repoLink = document.getElementById("modal-repo");
-    repoLink.href = project.repo_url;
-
     const demoLink = document.getElementById("modal-demo");
     if (project.demo_url) {
       demoLink.href = project.demo_url;
       demoLink.hidden = false;
     } else {
+      demoLink.removeAttribute("href");
       demoLink.hidden = true;
+    }
+
+    const repoLink = document.getElementById("modal-repo");
+    if (project.repo_url) {
+      repoLink.href = project.repo_url;
+      repoLink.hidden = false;
+      repoLink.classList.toggle("btn-primary", !project.demo_url);
+      repoLink.classList.toggle("btn-secondary", Boolean(project.demo_url));
+    } else {
+      repoLink.removeAttribute("href");
+      repoLink.hidden = true;
+    }
+
+    const actionsBar = modal.querySelector(".modal-actions");
+    if (actionsBar) {
+      actionsBar.hidden = !project.demo_url && !project.repo_url;
     }
 
     document.body.classList.add("modal-open");

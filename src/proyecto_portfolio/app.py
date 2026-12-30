@@ -32,7 +32,7 @@ def serialize_projects(portfolio: PortfolioData) -> list[dict[str, Any]]:
             "category": p.category.value,
             "tech_stack": p.tech_stack,
             "highlights": p.highlights,
-            "repo_url": str(p.repo_url),
+            "repo_url": str(p.repo_url) if p.repo_url else None,
             "demo_url": str(p.demo_url) if p.demo_url else None,
             "date": p.date,
         }
@@ -50,6 +50,7 @@ def build_template_context(
     return {
         "profile": portfolio.profile,
         "projects": portfolio.sorted_projects,
+        "flagship_projects": portfolio.flagship_projects,
         "flagship_project": portfolio.flagship_project,
         "secondary_projects": portfolio.secondary_projects,
         "categories": portfolio.available_categories,

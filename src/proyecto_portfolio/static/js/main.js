@@ -1,11 +1,10 @@
-/* Orquestador de interacciones globales: menú móvil fluido, scroll-spy, rail lateral y copiar email */
+/* Navegación responsive, scroll-spy y botón copiar email */
 
 function initNavigation() {
   const menuToggle = document.getElementById("menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
   const navBackdrop = document.getElementById("nav-backdrop");
   const navLinks = document.querySelectorAll(".nav-link[data-section]");
-  const sectionRail = document.getElementById("section-rail");
 
   function setMenuOpen(open) {
     if (!menuToggle || !primaryNav) return;
@@ -24,8 +23,7 @@ function initNavigation() {
 
   if (menuToggle && primaryNav) {
     menuToggle.addEventListener("click", () => {
-      const nextOpen = !primaryNav.classList.contains("is-open");
-      setMenuOpen(nextOpen);
+      setMenuOpen(!primaryNav.classList.contains("is-open"));
     });
 
     navLinks.forEach((link) => {
@@ -55,35 +53,6 @@ function initNavigation() {
   }
 
   const sections = Array.from(document.querySelectorAll("main section[id]"));
-  const railDots = [];
-
-  // Rail vertical de navegación rápida en escritorio (estilo flagship Samsung/Apple)
-  if (sectionRail && sections.length >= 3) {
-    const labelMap = {
-      "sobre-mi": "Sobre mí",
-      proyectos: "AI-licia y Proyectos",
-      stack: "Stack",
-      trayectoria: "Perfil y Certificados",
-      contacto: "Contacto",
-    };
-
-    const fragment = document.createDocumentFragment();
-    sections.forEach((section, index) => {
-      const id = section.id;
-      const label = labelMap[id] || id;
-      const dot = document.createElement("a");
-      dot.href = `#${id}`;
-      dot.className = `rail-dot${index === 0 ? " is-active" : ""}`;
-      dot.dataset.section = id;
-      dot.setAttribute("aria-label", `Ir a ${label}`);
-      dot.innerHTML = `<span class="rail-dot-label">${label}</span><span class="rail-dot-pip" aria-hidden="true"></span>`;
-      fragment.appendChild(dot);
-      railDots.push(dot);
-    });
-    sectionRail.appendChild(fragment);
-    sectionRail.hidden = false;
-  }
-
   if (sections.length < 2) return;
 
   function setActiveSection(activeId) {
@@ -96,16 +65,6 @@ function initNavigation() {
         link.removeAttribute("aria-current");
       }
     });
-
-    railDots.forEach((dot) => {
-      const isCurrent = dot.dataset.section === activeId;
-      dot.classList.toggle("is-active", isCurrent);
-      if (isCurrent) {
-        dot.setAttribute("aria-current", "true");
-      } else {
-        dot.removeAttribute("aria-current");
-      }
-    });
   }
 
   if ("IntersectionObserver" in window) {
@@ -116,13 +75,12 @@ function initNavigation() {
           setActiveSection(entry.target.id);
         });
       },
-      { rootMargin: "-32% 0px -52% 0px" }
+      { rootMargin: "-30% 0px -55% 0px" }
     );
 
     sections.forEach((section) => observer.observe(section));
   }
 
-  // Asegura detección precisa en extremo superior e inferior de la página
   window.addEventListener(
     "scroll",
     () => {

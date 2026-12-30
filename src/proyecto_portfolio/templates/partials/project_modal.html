@@ -2,8 +2,10 @@
   <div class="modal-content">
     <div class="modal-header">
       <div>
-        <span id="modal-category" class="tag tag-accent"></span>
-        <span id="modal-date" class="muted"></span>
+        <div class="card-meta-row">
+          <span id="modal-category" class="meta-badge"></span>
+          <span id="modal-date" class="meta-mono"></span>
+        </div>
         <h3 id="modal-title" class="modal-title"></h3>
       </div>
       <button
@@ -34,29 +36,30 @@
     </div>
 
     <div class="modal-block">
-      <h4>Stack técnico</h4>
+      <h4>Stack y áreas clave</h4>
       <ul id="modal-tech" class="tag-list"></ul>
     </div>
 
     <div class="modal-actions">
       <a
-        id="modal-repo"
+        id="modal-demo"
         href="#"
         class="btn btn-primary btn-sm"
         target="_blank"
         rel="noopener noreferrer"
+        hidden
       >
-        Ver repositorio
+        Visitar web en vivo ↗
       </a>
       <a
-        id="modal-demo"
+        id="modal-repo"
         href="#"
         class="btn btn-secondary btn-sm"
         target="_blank"
         rel="noopener noreferrer"
         hidden
       >
-        Ver demo
+        Ver repositorio ↗
       </a>
     </div>
   </div>

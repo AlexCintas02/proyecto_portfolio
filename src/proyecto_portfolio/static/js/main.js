@@ -1,4 +1,4 @@
-/* Navegación responsive, scroll-spy y botón copiar email */
+/* Navegación responsive, scroll-spy determinista y botón copiar email */
 
 function initNavigation() {
   const menuToggle = document.getElementById("menu-toggle");
@@ -67,35 +67,33 @@ function initNavigation() {
     });
   }
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          setActiveSection(entry.target.id);
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px" }
-    );
+  function syncActiveSection() {
+    if (window.scrollY < 80) {
+      setActiveSection(sections[0].id);
+      return;
+    }
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    if (nearBottom) {
+      setActiveSection(sections[sections.length - 1].id);
+      return;
+    }
 
-    sections.forEach((section) => observer.observe(section));
+    const refY = window.innerHeight * 0.35;
+    let current = sections[0].id;
+    for (let i = 0; i < sections.length; i += 1) {
+      if (sections[i].getBoundingClientRect().top <= refY) {
+        current = sections[i].id;
+      } else {
+        break;
+      }
+    }
+    setActiveSection(current);
   }
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (window.scrollY < 80) {
-        setActiveSection(sections[0].id);
-        return;
-      }
-      const nearBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-      if (nearBottom) {
-        setActiveSection(sections[sections.length - 1].id);
-      }
-    },
-    { passive: true }
-  );
+  syncActiveSection();
+  window.addEventListener("scroll", syncActiveSection, { passive: true });
+  window.addEventListener("resize", syncActiveSection, { passive: true });
 }
 
 function initCopyEmail() {

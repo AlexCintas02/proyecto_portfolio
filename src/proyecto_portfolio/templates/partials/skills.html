@@ -1,6 +1,7 @@
-<section id="stack" class="section">
+<section id="stack" class="section" data-stop="stack">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header chapter-band-header" data-scrub-header>
+      <div class="chapter-rule" aria-hidden="true"></div>
       <p class="eyebrow">Stack y herramientas</p>
       <h2 class="section-title">Metodologías y base técnica</h2>
       <p class="section-subtitle">
@@ -10,7 +11,7 @@
 
     <div class="skills-grid">
       {% for group in skills %}
-      <article class="card skill-card">
+      <article class="card skill-card reveal" style="--reveal-i: {{ loop.index0 }};">
         <div class="card-meta-row">
           <span class="meta-mono">0{{ loop.index }}</span>
           <span class="meta-mono">{{ group.items | length }} áreas</span>

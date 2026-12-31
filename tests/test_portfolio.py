@@ -107,6 +107,41 @@ class PortfolioPhase1Tests(unittest.TestCase):
             self.assertIn("controls", html)
             self.assertIn("Visitar web en vivo", html)
 
+    def test_scrollytelling_chapters_and_continuous_stops_present(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = build_static(output_dir=Path(tmp))
+            html = (out / "index.html").read_text(encoding="utf-8")
+            css = (out / "static" / "css" / "styles.css").read_text(encoding="utf-8")
+
+            self.assertIn('id="bg-flow-canvas"', html)
+            self.assertNotIn('id="mesh-slot-1"', html)
+            self.assertNotIn('id="scene-arch"', html)
+            self.assertIn('class="scene-grain"', html)
+            for stop in (
+                'data-stop="hero"',
+                'data-stop="ai-licia"',
+                'data-stop="project-concord"',
+                'data-stop="investigacion"',
+                'data-stop="stack"',
+                'data-stop="trayectoria"',
+                'data-stop="contacto"',
+            ):
+                self.assertIn(stop, html)
+
+            self.assertIn("hero-sticky", html)
+            self.assertIn("Desliza para explorar", html)
+            self.assertIn("01 · ORQUESTACIÓN LOCAL", html)
+            self.assertIn("02 · PRODUCTO DIGITAL", html)
+            self.assertIn("chapter-sticky", html)
+            self.assertIn("data-scrub-header", html)
+            self.assertIn("contact-title", html)
+            self.assertIn("#faf9f7", css)
+            self.assertIn("#090c12", css)
+            self.assertIn("backdrop-filter: blur(12px)", css)
+            self.assertIn("feTurbulence", css)
+            self.assertIn("position: sticky", css)
+            self.assertIn("overflow-x: clip", css)
+
 
 if __name__ == "__main__":
     unittest.main()

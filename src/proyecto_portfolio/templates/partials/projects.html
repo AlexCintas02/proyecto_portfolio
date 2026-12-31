@@ -1,246 +1,277 @@
-<section id="proyectos" class="section">
-  <div class="container">
-    {% if flagship_projects %}
-    <div id="escaparate" class="section-header section-header--split">
-      <div>
-        <p class="eyebrow">Escaparate principal</p>
-        <h2 class="section-title">Proyectos destacados</h2>
-        <p class="section-subtitle">
-          Dos proyectos completos donde combino diseño de producto, arquitectura técnica e inteligencia artificial aplicada.
-        </p>
-      </div>
-      {% if flagship_projects | length > 1 %}
-      <nav class="showcase-jump" aria-label="Salto rápido entre proyectos del escaparate">
-        {% for flagship in flagship_projects %}
-        <a href="#{{ flagship.id }}" class="jump-link">
-          <span class="meta-mono">0{{ loop.index }}</span>
-          <span>{{ flagship.title.split(" — ")[0] }}</span>
-        </a>
-        {% endfor %}
-      </nav>
-      {% endif %}
-    </div>
+<section id="proyectos" class="showcase-section">
+  {% if flagship_projects %}
+  {% set chapter_labels = {
+    "ai-licia": "01 · ORQUESTACIÓN LOCAL",
+    "project-concord": "02 · PRODUCTO DIGITAL"
+  } %}
+  {% set chapter_subtitles = {
+    "ai-licia": "Asistente personal y orquestador de agentes de IA en servidor propio.",
+    "project-concord": "Plataforma independiente para elegir destino Erasmus con datos reales."
+  } %}
 
-    <div class="flagship-stack">
-      {% for flagship in flagship_projects %}
-      <article id="{{ flagship.id }}" class="flagship-card" data-project-id="{{ flagship.id }}">
-        <div class="flagship-grid">
-          <div class="flagship-info">
-            <div class="card-meta-row">
-              <span class="meta-badge">0{{ loop.index }} · {{ flagship.category.value }}</span>
-              <span class="meta-mono">{{ flagship.date }}</span>
-            </div>
-
-            <h3 class="flagship-title">{{ flagship.title }}</h3>
-            <p class="flagship-tagline">{{ flagship.tagline }}</p>
-            <p class="card-desc">{{ flagship.description }}</p>
-
-            {% if flagship.highlights %}
-            <ul class="bullet-list" aria-label="Capacidades clave de {{ flagship.title }}">
-              {% for item in flagship.highlights %}
-              <li>{{ item }}</li>
+  <div class="chapters-container" id="escaparate">
+    {% for flagship in flagship_projects %}
+    {% set short_name = flagship.title.split(" — ")[0] %}
+    {% set fallback_sub = flagship.title.split(" — ")[1] if " — " in flagship.title else flagship.tagline %}
+    <div
+      id="{{ flagship.id }}"
+      class="chapter chapter--{{ flagship.id }}"
+      data-stop="{{ flagship.id }}"
+      data-chapter
+    >
+      <div class="chapter-intro" data-chapter-intro>
+        <div class="chapter-sticky">
+          <div class="container chapter-sticky-inner" data-chapter-title>
+            <p class="chapter-eyebrow">
+              {{ chapter_labels.get(flagship.id, "0" ~ loop.index ~ " · " ~ (flagship.category.value | upper)) }}
+            </p>
+            <h2 class="chapter-hero-title">{{ short_name }}</h2>
+            <p class="chapter-hero-sub">
+              {{ chapter_subtitles.get(flagship.id, fallback_sub) }}
+            </p>
+            {% if flagship_projects | length > 1 %}
+            <div class="chapter-quick-nav" aria-label="Navegación entre proyectos del escaparate">
+              {% for other in flagship_projects %}
+              <a
+                href="#{{ other.id }}"
+                class="chapter-pill{% if other.id == flagship.id %} is-current{% endif %}"
+              >
+                <span class="meta-mono">0{{ loop.index }}</span>
+                <span>{{ other.title.split(" — ")[0] }}</span>
+              </a>
               {% endfor %}
-            </ul>
+            </div>
             {% endif %}
-
-            <ul class="tag-list" aria-label="Tecnologías de {{ flagship.title }}">
-              {% for tech in flagship.tech_stack %}
-              <li class="tag">{{ tech }}</li>
-              {% endfor %}
-            </ul>
-
-            <div class="card-actions">
-              {% if flagship.demo_url %}
-              <a
-                href="{{ flagship.demo_url }}"
-                class="btn btn-primary btn-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visitar web en vivo ↗
-              </a>
-              <button
-                type="button"
-                class="btn btn-secondary btn-sm js-open-project"
-                data-project-id="{{ flagship.id }}"
-              >
-                Arquitectura y detalles
-              </button>
-              {% else %}
-              <button
-                type="button"
-                class="btn btn-primary btn-sm js-open-project"
-                data-project-id="{{ flagship.id }}"
-              >
-                Arquitectura y detalles
-              </button>
-              {% endif %}
-              {% if flagship.repo_url %}
-              <a
-                href="{{ flagship.repo_url }}"
-                class="btn {{ 'btn-ghost' if flagship.demo_url else 'btn-secondary' }} btn-sm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Código (GitHub) ↗
-              </a>
-              {% endif %}
-            </div>
           </div>
+        </div>
+      </div>
 
-          <div class="flagship-demos" aria-label="Demos visuales de {{ flagship.title }}">
-            {% if flagship.demos %}
-            <div class="demo-frame">
-              <div class="demo-tabs" role="tablist" aria-label="Selector de demos de {{ flagship.title }}">
-                {% for demo in flagship.demos %}
+      <div class="container chapter-stage-wrap" data-chapter-stage>
+        <article class="flagship-card" data-project-id="{{ flagship.id }}">
+          <div class="flagship-grid">
+            <div class="flagship-info">
+              <div class="card-meta-row">
+                <span class="meta-badge">0{{ loop.index }} · {{ flagship.category.value }}</span>
+                <span class="meta-mono">{{ flagship.date }}</span>
+              </div>
+
+              <h3 class="flagship-title">{{ flagship.title }}</h3>
+              <p class="flagship-tagline">{{ flagship.tagline }}</p>
+              <p class="card-desc">{{ flagship.description }}</p>
+
+              {% if flagship.highlights %}
+              <ul class="bullet-list" aria-label="Capacidades clave de {{ flagship.title }}">
+                {% for item in flagship.highlights %}
+                <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+
+              <ul class="tag-list" aria-label="Tecnologías de {{ flagship.title }}">
+                {% for tech in flagship.tech_stack %}
+                <li class="tag">{{ tech }}</li>
+                {% endfor %}
+              </ul>
+
+              <div class="card-actions">
+                {% if flagship.demo_url %}
+                <a
+                  href="{{ flagship.demo_url }}"
+                  class="btn btn-primary btn-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visitar web en vivo ↗
+                </a>
                 <button
                   type="button"
-                  role="tab"
-                  class="demo-tab{% if loop.first %} is-active{% endif %}"
-                  data-demo-index="{{ loop.index0 }}"
-                  aria-selected="{{ 'true' if loop.first else 'false' }}"
+                  class="btn btn-secondary btn-sm js-open-project"
+                  data-project-id="{{ flagship.id }}"
                 >
-                  {{ demo.tag if demo.tag else demo.title }}
+                  Arquitectura y detalles
                 </button>
+                {% else %}
+                <button
+                  type="button"
+                  class="btn btn-primary btn-sm js-open-project"
+                  data-project-id="{{ flagship.id }}"
+                >
+                  Arquitectura y detalles
+                </button>
+                {% endif %}
+                {% if flagship.repo_url %}
+                <a
+                  href="{{ flagship.repo_url }}"
+                  class="btn {{ 'btn-ghost' if flagship.demo_url else 'btn-secondary' }} btn-sm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Código (GitHub) ↗
+                </a>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="flagship-demos" aria-label="Demos visuales de {{ flagship.title }}">
+              {% if flagship.demos %}
+              <div class="demo-frame">
+                <div class="demo-tabs" role="tablist" aria-label="Selector de demos de {{ flagship.title }}">
+                  {% for demo in flagship.demos %}
+                  <button
+                    type="button"
+                    role="tab"
+                    class="demo-tab{% if loop.first %} is-active{% endif %}"
+                    data-demo-index="{{ loop.index0 }}"
+                    aria-selected="{{ 'true' if loop.first else 'false' }}"
+                  >
+                    {{ demo.tag if demo.tag else demo.title }}
+                  </button>
+                  {% endfor %}
+                </div>
+
+                {% for demo in flagship.demos %}
+                <div
+                  class="demo-panel"
+                  role="tabpanel"
+                  data-demo-panel="{{ loop.index0 }}"
+                  {% if not loop.first %}hidden{% endif %}
+                >
+                  <div class="demo-viewport">
+                    {% if demo.media_type.value == "image" and demo.src %}
+                    <img
+                      src="{{ demo.src if demo.src.startswith('http') else static_prefix ~ '/' ~ demo.src.removeprefix('static/').lstrip('/') }}"
+                      alt="{{ demo.title }}"
+                      class="demo-media demo-media--image"
+                      loading="lazy"
+                    >
+                    {% elif demo.media_type.value == "video" and demo.src %}
+                    <video
+                      class="demo-media demo-media--video"
+                      {% if loop.first %}autoplay{% endif %}
+                      loop
+                      muted
+                      playsinline
+                      controls
+                      preload="metadata"
+                      {% if demo.poster %}poster="{{ demo.poster if demo.poster.startswith('http') else static_prefix ~ '/' ~ demo.poster.removeprefix('static/').lstrip('/') }}"{% endif %}
+                    >
+                      <source src="{{ demo.src if demo.src.startswith('http') else static_prefix ~ '/' ~ demo.src.removeprefix('static/').lstrip('/') }}" type="video/mp4">
+                      Tu navegador no soporta la reproducción de vídeo HTML5.
+                    </video>
+                    {% else %}
+                    <div class="demo-placeholder">
+                      <p class="demo-placeholder-title">{{ demo.title }}</p>
+                      <p class="muted">Recurso multimedia pendiente</p>
+                    </div>
+                    {% endif %}
+                  </div>
+                  <div class="demo-caption-bar">
+                    <p class="demo-caption-title">{{ demo.title }}</p>
+                    <p class="demo-caption">{{ demo.caption }}</p>
+                  </div>
+                </div>
                 {% endfor %}
               </div>
-
-              {% for demo in flagship.demos %}
-              <div
-                class="demo-panel"
-                role="tabpanel"
-                data-demo-panel="{{ loop.index0 }}"
-                {% if not loop.first %}hidden{% endif %}
-              >
-                <div class="demo-viewport">
-                  {% if demo.media_type.value == "image" and demo.src %}
-                  <img
-                    src="{{ demo.src if demo.src.startswith('http') else static_prefix ~ '/' ~ demo.src.removeprefix('static/').lstrip('/') }}"
-                    alt="{{ demo.title }}"
-                    class="demo-media demo-media--image"
-                    loading="lazy"
-                  >
-                  {% elif demo.media_type.value == "video" and demo.src %}
-                  <video
-                    class="demo-media demo-media--video"
-                    {% if loop.first %}autoplay{% endif %}
-                    loop
-                    muted
-                    playsinline
-                    controls
-                    preload="metadata"
-                    {% if demo.poster %}poster="{{ demo.poster if demo.poster.startswith('http') else static_prefix ~ '/' ~ demo.poster.removeprefix('static/').lstrip('/') }}"{% endif %}
-                  >
-                    <source src="{{ demo.src if demo.src.startswith('http') else static_prefix ~ '/' ~ demo.src.removeprefix('static/').lstrip('/') }}" type="video/mp4">
-                    Tu navegador no soporta la reproducción de vídeo HTML5.
-                  </video>
-                  {% else %}
-                  <div class="demo-placeholder">
-                    <p class="demo-placeholder-title">{{ demo.title }}</p>
-                    <p class="muted">Recurso multimedia pendiente</p>
-                  </div>
-                  {% endif %}
-                </div>
-                <div class="demo-caption-bar">
-                  <p class="demo-caption-title">{{ demo.title }}</p>
-                  <p class="demo-caption">{{ demo.caption }}</p>
-                </div>
-              </div>
-              {% endfor %}
+              {% endif %}
             </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% set grid_projects = secondary_projects if flagship_projects else projects %}
+  {% if grid_projects %}
+  <div class="section secondary-projects-band" data-stop="investigacion">
+    <div class="container">
+      <div class="section-header chapter-band-header" data-scrub-header>
+        <div class="chapter-rule" aria-hidden="true"></div>
+        <p class="eyebrow">Otros desarrollos</p>
+        <h3 class="section-title">Investigación, Scrum y laboratorios</h3>
+        <p class="section-subtitle">
+          Trabajo académico, coordinación ágil de equipos y proyectos técnicos en IA, algoritmia y sistemas.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" role="group" aria-label="Filtrar proyectos por categoría">
+        <button
+          type="button"
+          class="filter-btn is-active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          Todos
+        </button>
+        {% for category in categories %}
+        <button
+          type="button"
+          class="filter-btn"
+          data-filter="{{ category }}"
+          aria-pressed="false"
+        >
+          {{ category }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        {% for project in grid_projects %}
+        <article
+          class="card project-card reveal{% if project.featured %} project-card--featured{% endif %}"
+          data-category="{{ project.category.value }}"
+          data-project-id="{{ project.id }}"
+          style="--reveal-i: {{ loop.index0 }};"
+        >
+          <div class="card-meta-row">
+            <span class="meta-badge">{{ project.category.value }}</span>
+            <span class="meta-mono">{{ project.date }}</span>
+          </div>
+
+          <h4 class="card-title">{{ project.title }}</h4>
+          <p class="card-tagline">{{ project.tagline }}</p>
+          <p class="card-desc">{{ project.description }}</p>
+
+          <ul class="tag-list" aria-label="Tecnologías usadas">
+            {% for tech in project.tech_stack %}
+            <li class="tag">{{ tech }}</li>
+            {% endfor %}
+          </ul>
+
+          <div class="card-actions">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm js-open-project"
+              data-project-id="{{ project.id }}"
+            >
+              Ver detalles
+            </button>
+            {% if project.demo_url %}
+            <a
+              href="{{ project.demo_url }}"
+              class="btn btn-ghost btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Demo ↗
+            </a>
+            {% endif %}
+            {% if project.repo_url %}
+            <a
+              href="{{ project.repo_url }}"
+              class="btn btn-ghost btn-sm"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
             {% endif %}
           </div>
-        </div>
-      </article>
-      {% endfor %}
+        </article>
+        {% endfor %}
+      </div>
     </div>
-    {% endif %}
-
-    {% set grid_projects = secondary_projects if flagship_projects else projects %}
-    {% if grid_projects %}
-    <div class="subsection-header">
-      <p class="eyebrow">Otros desarrollos</p>
-      <h3 class="subsection-title">Investigación, Scrum y laboratorios</h3>
-      <p class="section-subtitle">
-        Trabajo académico, coordinación ágil de equipos y proyectos técnicos en IA, algoritmia y sistemas.
-      </p>
-    </div>
-
-    <div class="filter-bar" role="group" aria-label="Filtrar proyectos por categoría">
-      <button
-        type="button"
-        class="filter-btn is-active"
-        data-filter="all"
-        aria-pressed="true"
-      >
-        Todos
-      </button>
-      {% for category in categories %}
-      <button
-        type="button"
-        class="filter-btn"
-        data-filter="{{ category }}"
-        aria-pressed="false"
-      >
-        {{ category }}
-      </button>
-      {% endfor %}
-    </div>
-
-    <div class="projects-grid" id="projects-grid">
-      {% for project in grid_projects %}
-      <article
-        class="card project-card{% if project.featured %} project-card--featured{% endif %}"
-        data-category="{{ project.category.value }}"
-        data-project-id="{{ project.id }}"
-      >
-        <div class="card-meta-row">
-          <span class="meta-badge">{{ project.category.value }}</span>
-          <span class="meta-mono">{{ project.date }}</span>
-        </div>
-
-        <h4 class="card-title">{{ project.title }}</h4>
-        <p class="card-tagline">{{ project.tagline }}</p>
-        <p class="card-desc">{{ project.description }}</p>
-
-        <ul class="tag-list" aria-label="Tecnologías usadas">
-          {% for tech in project.tech_stack %}
-          <li class="tag">{{ tech }}</li>
-          {% endfor %}
-        </ul>
-
-        <div class="card-actions">
-          <button
-            type="button"
-            class="btn btn-secondary btn-sm js-open-project"
-            data-project-id="{{ project.id }}"
-          >
-            Ver detalles
-          </button>
-          {% if project.demo_url %}
-          <a
-            href="{{ project.demo_url }}"
-            class="btn btn-ghost btn-sm"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Demo ↗
-          </a>
-          {% endif %}
-          {% if project.repo_url %}
-          <a
-            href="{{ project.repo_url }}"
-            class="btn btn-ghost btn-sm"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub ↗
-          </a>
-          {% endif %}
-        </div>
-      </article>
-      {% endfor %}
-    </div>
-    {% endif %}
   </div>
+  {% endif %}
 </section>

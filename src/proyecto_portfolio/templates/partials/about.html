@@ -1,6 +1,7 @@
-<section id="trayectoria" class="section">
+<section id="trayectoria" class="section" data-stop="trayectoria">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header chapter-band-header" data-scrub-header>
+      <div class="chapter-rule" aria-hidden="true"></div>
       <p class="eyebrow">Trayectoria</p>
       <h2 class="section-title">Objetivos, formación y certificaciones</h2>
       <p class="section-subtitle">
@@ -15,7 +16,7 @@
       </div>
       <div class="ambitions-grid">
         {% for goal in profile.ambitions %}
-        <article class="card ambition-card">
+        <article class="card ambition-card reveal" style="--reveal-i: {{ loop.index0 }};">
           <span class="meta-mono ambition-index">0{{ loop.index }}</span>
           <p class="ambition-text">{{ goal }}</p>
         </article>
@@ -30,7 +31,7 @@
       </div>
       <div class="stack-list">
         {% for edu in education %}
-        <article class="card education-card">
+        <article class="card education-card reveal" style="--reveal-i: {{ loop.index0 }};">
           <div class="card-meta-row">
             <strong class="education-degree">{{ edu.degree }}</strong>
             <span class="meta-mono">{{ edu.start_year }} – {{ edu.expected_graduation }}</span>
@@ -67,7 +68,7 @@
         <h3 class="subsection-title">Certificaciones</h3>
       </div>
       <div class="two-col-grid">
-        <div class="card cert-column">
+        <div class="card cert-column reveal" style="--reveal-i: 0;">
           <div class="card-meta-row">
             <h4 class="card-title">Obtenidas</h4>
             <span class="status-pill status-pill--ok">{{ obtained_certifications | length }}</span>
@@ -117,7 +118,7 @@
           {% endif %}
         </div>
 
-        <div class="card cert-column">
+        <div class="card cert-column reveal" style="--reveal-i: 1;">
           <div class="card-meta-row">
             <h4 class="card-title">En curso y objetivo</h4>
             <span class="status-pill status-pill--pending">{{ pending_certifications | length }}</span>

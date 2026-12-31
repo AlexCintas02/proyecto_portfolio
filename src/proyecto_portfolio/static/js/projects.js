@@ -71,7 +71,11 @@ function initProjects() {
 
       projectCards.forEach((card) => {
         const category = card.dataset.category;
-        card.hidden = selected !== "all" && category !== selected;
+        const hidden = selected !== "all" && category !== selected;
+        card.hidden = hidden;
+        if (!hidden) {
+          card.classList.add("is-revealed");
+        }
       });
     });
   });

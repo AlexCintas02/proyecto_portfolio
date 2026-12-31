@@ -1,87 +1,118 @@
 <div id="inicio" aria-hidden="true"></div>
-<section id="sobre-mi" class="section hero">
-  <div class="container hero-grid">
-    <div class="hero-inner">
-      <p class="availability-pill">
-        <span class="availability-dot" aria-hidden="true"></span>
-        <span>{{ profile.availability }}</span>
-      </p>
+<section id="sobre-mi" class="hero-chapter" data-stop="hero">
+  <div class="hero-sticky">
+    <div class="container hero-stage" id="hero-stage">
+      <div class="hero-masthead" id="hero-masthead">
+        <p class="availability-pill">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span>{{ profile.availability }}</span>
+        </p>
 
-      <h1 class="hero-title">{{ profile.name }}</h1>
-      <p class="hero-headline">{{ profile.headline }}</p>
-      <p class="hero-subheadline">{{ profile.subheadline }}</p>
-      <p class="hero-bio">{{ profile.bio }}</p>
+        <h1 class="hero-title">{{ profile.name }}</h1>
+        <p class="hero-headline">{{ profile.headline }}</p>
 
-      <div class="hero-actions">
-        <a href="#proyectos" class="btn btn-primary">
-          {% if flagship_projects | length > 1 %}Explorar escaparate{% elif flagship_project %}Explorar {{ flagship_project.title.split(" — ")[0] }}{% else %}Ver proyectos{% endif %}
-        </a>
-        {% if profile.cv_url %}
-        <a
-          href="{{ profile.cv_url if profile.cv_url.startswith('http') else static_prefix ~ '/' ~ profile.cv_url.removeprefix('static/').lstrip('/') }}"
-          class="btn btn-secondary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Descargar CV
-        </a>
-        {% endif %}
-        <a
-          href="{{ profile.socials.github }}"
-          class="btn btn-ghost"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-        <a href="#contacto" class="btn btn-ghost">Contacto</a>
+        <div class="hero-initial-bar" id="hero-initial-bar">
+          <nav class="hero-quick-links" aria-label="Accesos rápidos">
+            <a href="#proyectos" class="inline-link">Escaparate</a>
+            {% if profile.cv_url %}
+            <span class="sep-dot" aria-hidden="true">·</span>
+            <a
+              href="{{ profile.cv_url if profile.cv_url.startswith('http') else static_prefix ~ '/' ~ profile.cv_url.removeprefix('static/').lstrip('/') }}"
+              class="inline-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Descargar CV
+            </a>
+            {% endif %}
+            <span class="sep-dot" aria-hidden="true">·</span>
+            <a href="#contacto" class="inline-link">Contacto</a>
+          </nav>
+
+          <button type="button" id="hero-scroll-btn" class="hero-scroll-hint" aria-label="Desliza para explorar mi perfil">
+            <span>Desliza para explorar</span>
+            <span class="hero-scroll-arrow" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-reveal-grid" id="hero-reveal-grid">
+        <div class="hero-narrative" id="hero-narrative">
+          <p class="hero-subheadline">{{ profile.subheadline }}</p>
+          <p class="hero-bio">{{ profile.bio }}</p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">
+              {% if flagship_projects | length > 1 %}Explorar escaparate{% elif flagship_project %}Explorar {{ flagship_project.title.split(" — ")[0] }}{% else %}Ver proyectos{% endif %}
+            </a>
+            {% if profile.cv_url %}
+            <a
+              href="{{ profile.cv_url if profile.cv_url.startswith('http') else static_prefix ~ '/' ~ profile.cv_url.removeprefix('static/').lstrip('/') }}"
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Descargar CV
+            </a>
+            {% endif %}
+            <a
+              href="{{ profile.socials.github }}"
+              class="btn btn-ghost"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a href="#contacto" class="btn btn-ghost">Contacto</a>
+          </div>
+        </div>
+
+        <aside class="hero-dossier" id="hero-dossier" aria-label="Resumen del perfil">
+          <div class="dossier-header">
+            <span class="eyebrow">Enfoque actual</span>
+            <span class="meta-mono">{{ profile.location }}</span>
+          </div>
+
+          {% if profile.focus_areas %}
+          <ul class="focus-list">
+            {% for area in profile.focus_areas %}
+            <li class="focus-item" data-focus-item style="--focus-i: {{ loop.index0 }};">{{ area }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+
+          <dl class="dossier-meta">
+            <div class="dossier-meta-item">
+              <dt>Escaparate</dt>
+              <dd>
+                {% if flagship_projects | length > 1 %}
+                  {% for flagship in flagship_projects %}
+                    <a href="#{{ flagship.id }}" class="inline-link">{{ flagship.title.split(" — ")[0] }}</a>{% if not loop.last %} · {% endif %}
+                  {% endfor %}
+                {% elif flagship_project %}
+                  <a href="#{{ flagship_project.id }}" class="inline-link">{{ flagship_project.title.split(" — ")[0] }}</a>
+                {% else %}
+                  {{ projects | length }} proyectos
+                {% endif %}
+              </dd>
+            </div>
+            <div class="dossier-meta-item">
+              <dt>Formación</dt>
+              <dd>UJA · Japón · Serbia</dd>
+            </div>
+            <div class="dossier-meta-item">
+              <dt>Proyectos</dt>
+              <dd>{{ projects | length }} publicados</dd>
+            </div>
+            {% if has_certifications %}
+            <div class="dossier-meta-item">
+              <dt>Certificaciones</dt>
+              <dd>{{ obtained_certifications | length }} obtenidas · {{ pending_certifications | length }} en curso</dd>
+            </div>
+            {% endif %}
+          </dl>
+        </aside>
       </div>
     </div>
-
-    <aside class="hero-dossier" aria-label="Resumen del perfil">
-      <div class="dossier-header">
-        <span class="eyebrow">Enfoque actual</span>
-        <span class="meta-mono">{{ profile.location }}</span>
-      </div>
-
-      {% if profile.focus_areas %}
-      <ul class="focus-list">
-        {% for area in profile.focus_areas %}
-        <li>{{ area }}</li>
-        {% endfor %}
-      </ul>
-      {% endif %}
-
-      <dl class="dossier-meta">
-        <div class="dossier-meta-item">
-          <dt>Escaparate</dt>
-          <dd>
-            {% if flagship_projects | length > 1 %}
-              {% for flagship in flagship_projects %}
-                <a href="#{{ flagship.id }}" class="inline-link">{{ flagship.title.split(" — ")[0] }}</a>{% if not loop.last %} · {% endif %}
-              {% endfor %}
-            {% elif flagship_project %}
-              <a href="#{{ flagship_project.id }}" class="inline-link">{{ flagship_project.title.split(" — ")[0] }}</a>
-            {% else %}
-              {{ projects | length }} proyectos
-            {% endif %}
-          </dd>
-        </div>
-        <div class="dossier-meta-item">
-          <dt>Formación</dt>
-          <dd>UJA · Japón · Serbia</dd>
-        </div>
-        <div class="dossier-meta-item">
-          <dt>Proyectos</dt>
-          <dd>{{ projects | length }} publicados</dd>
-        </div>
-        {% if has_certifications %}
-        <div class="dossier-meta-item">
-          <dt>Certificaciones</dt>
-          <dd>{{ obtained_certifications | length }} obtenidas · {{ pending_certifications | length }} en curso</dd>
-        </div>
-        {% endif %}
-      </dl>
-    </aside>
   </div>
 </section>
